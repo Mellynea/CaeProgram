@@ -228,8 +228,8 @@
     "validated fill operations"
   ],
   "ui.building.workshop.report.planning": [
-    "正在创建共用建筑方案。",
-    "Creating the shared architectural plan."
+    "正在创建共用创作方案。",
+    "Creating the shared design plan."
   ],
   "ui.building.workshop.report.details": [
     "各子代理正在独立细化所分配的区域。",
@@ -272,8 +272,8 @@
     "Repairing invalid structured output, attempt {0}."
   ],
   "ui.building.workshop.report.baseValidated": [
-    "基础几何结构与动线已检查。",
-    "Base geometry and circulation validated."
+    "基础几何结构已检查。",
+    "Base geometry validated."
   ],
   "ui.building.workshop.report.inspected": [
     "已检查指定区域。",
@@ -382,5 +382,17 @@
   "ui.building.workshop.report.completeWarnings": [
     "方案可预览，部分任务失败，详情见任务列表。",
     "A validated preview is ready. See the task list for requests that failed."
+  ],
+  "ui.building.workshop.role.subjectStructure": [
+    "整体形态、比例、一致性及题材所需功能",
+    "Overall form, proportions, coherence and subject-specific function"
+  ],
+  "ui.building.workshop.role.subjectDetail": [
+    "题材细节、材料、构图与参考图符合程度",
+    "Subject-specific detail, materials, composition and reference fidelity"
+  ],
+  "ui.building.workshop.role.subjectRegion": [
+    "根据设计方案细化本区域的形态、材料和细节",
+    "Refine regional forms, materials and details from the design brief"
   ]
 }

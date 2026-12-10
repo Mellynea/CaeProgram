@@ -86,12 +86,13 @@ for target in TARGETS:
                 final Map<String,JsonElement> values=new LinkedHashMap<>();
                 String title="",process="",sourceKind="window",sourceId="";
                 Object base;
-                WorldPoint buildingAnchor;
+                WorldPoint projector,buildingAnchor;
             }
             private static final class WorldPoint {
                 static WorldPoint load(JsonObject value,String key){return null;}
-                JsonObject save(){throw new AssertionError("Unexpected world point");}
+                JsonObject save(boolean projector){throw new AssertionError("Unexpected world point");}
             }
+            private void finishProjectorSelection(boolean value){}
             private void stopSharing(){}
             private void leaveInteraction(){}
             private void placeAhead(Slot slot){throw new AssertionError("Unexpected placement");}

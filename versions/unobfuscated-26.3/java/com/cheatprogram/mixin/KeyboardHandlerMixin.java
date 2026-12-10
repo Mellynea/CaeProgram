@@ -20,6 +20,7 @@ public abstract class KeyboardHandlerMixin {
 		if (action == -1) action = com.cheatprogram.compat.sdl.GLFW.GLFW_REPEAT;
 		if (window == mc.getWindow().handle() && com.cheatprogram.gui.BuildingWorldPreview.key(key, action)) { ci.cancel(); return; }
 		if(window==mc.getWindow().handle()&&com.cheatprogram.gui.ClickGuiScreen.captureBindingInput(key,action)){ci.cancel();return;}
+		if(window==mc.getWindow().handle()&&com.cheatprogram.module.visual.AppCast.projectorSelectionKey(key,action)){ci.cancel();return;}
 		if(window==mc.getWindow().handle()&&com.cheatprogram.parkour.ParkourWaypointEditor.key(key,action)){ci.cancel();return;}
 		if (com.cheatprogram.compat.PanelKey.event(key, action)) { ci.cancel(); return; }
 		if(window==mc.getWindow().handle()&&com.cheatprogram.render.WorldMusicController.key(key,action)){ci.cancel();return;}

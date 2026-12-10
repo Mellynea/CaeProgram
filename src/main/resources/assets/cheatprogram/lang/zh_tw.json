@@ -1,9 +1,12 @@
 {
+  "mode.lyrics_random": "隨機區域（8 格內）",
   "ui.appcast.stageScreen": "舞台主螢幕",
   "setting.appcast.ambientLight": "投影環境光",
   "setting.appcast.ambientStrength": "環境光強度",
   "setting.appcast.ambientRange": "環境光範圍",
   "ui.appcast.ambientHint": "擷取投影畫面的色彩和亮度，照亮附近的牆面、地面和方塊。",
+  "setting.appcast.ghost": "45° 透明膜投影",
+  "setting.appcast.ghostSuppressBlack": "淡化黑色背景",
   "ui.building.ai.handoff": "複製進度接續提示詞",
   "ui.building.ai.handoffCopied": "已複製接續提示詞。可在支援 MCP 的 Codex、Claude Code 或 OpenCode 繼續。",
   "setting.autoparkour.pathBold": "粗體彩帶",
@@ -2684,5 +2687,9 @@
   "ui.building.tutorialSiteMark": "請回到世界，用 F8 標記建築原點",
   "ui.building.tutorialSiteNearby": "請走近 F8 標記後再開始教學",
   "ui.building.tutorialSiteBounds": "建築超出目前維度的可用範圍",
-  "ui.building.tutorialSitePreview": "方塊只在此處示範，離開後消失"
+  "ui.building.tutorialSitePreview": "方塊只在此處示範，離開後消失",
+  "ui.building.workshop.role.subjectStructure": "整體形態、比例、一致性及題材所需功能",
+  "ui.building.workshop.role.subjectDetail": "題材細節、材料、構圖及參考圖符合程度",
+  "ui.building.workshop.role.subjectRegion": "依設計方案細化此區域的形態、材料及細節",
+  "ui.building.workshop.report.baseValidated": "基礎幾何結構已檢查。"
 }

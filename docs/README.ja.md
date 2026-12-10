@@ -1,8 +1,14 @@
 # CaeDuex
 
+最新リリース: [v1.4](https://github.com/Mellynea/CaeProgram/releases/tag/v1.4)（[リリースノート](releases/caeduex-v1.4.md)）
+
 <p align="center"><a href="../README.md">English</a> | <a href="README.zh-CN.md">中文简体</a> | <a href="README.zh-TW.md">中文繁體</a> | <strong>日本語</strong> | <a href="README.ko.md">한국어</a> | <a href="README.es.md">Español</a> | <a href="README.fr.md">Français</a> | <a href="README.de.md">Deutsch</a></p>
 
-## v1.2 の制作機能
+## v1.4 の主な更新
+
+3D リアプロジェクション投影と、画面の明るい部分・色に追従する加算ボリューム投影光線を追加。浮かぶ歌詞に「ランダムな可視範囲（8ブロック以内）」を追加し、常に視野内かつ遮蔽されない位置に表示します。AI 建築プロンプトを任意テーマ設計へ刷新し、`v1.3fix` のネイティブメモリ修正も含めています。
+
+## 制作機能
 
 建築プレビューに実際の 3D ブロックによる素材数、最大寸法、階層ごとの断面表示、一人称の飛行見学を追加。AI 建築では自分の API キーを使い、文章と参考画像から建物を作成して繰り返し修正できます。AI パーティクル設計ではネイティブの粒子と軌道をプレビューし、独立した CPS1 設定コードを生成できます。すべての AI ワークスペースで画像を送信できます。画像は選択した接続先だけに送られ、認証情報と画像は共有設定に含まれません。AI Control は現在のプレイヤーの権限に従ってサーバーでも使用できます。
 
@@ -24,9 +30,9 @@
 
 ## 導入と更新
 
-対応版の Fabric Loader を導入し、[Releases](https://github.com/Mellivyne/CaeDuex/releases) の同じ版の JAR を `mods` に入れます。本体 JAR は1つだけ使用します。**Right Shift** でパネルを開き、設定でキーを変更できます。
+対応版の Fabric / Forge / NeoForge を導入し、[Releases](https://github.com/Mellynea/CaeProgram/releases) から一致する `caeduex-v1.4-<loader>-mc<version>.jar` を `mods` に入れます。本体 JAR は1つだけ使用します。**Right Shift** でパネルを開き、設定でキーを変更できます。
 
-1.21.4・1.21.10・1.21.11 は Java 21 以降、26.1・26.1.1・26.1.2・26.2 は Java 25 以降が必要です。初回はシステム言語を使用し、未対応なら英語になります。設定先は `config/cheatprogram-open/` です。
+1.20.1・1.20.4・1.21.1・1.21.4・1.21.10・1.21.11 は Java 21 以降、26.1・26.1.1・26.1.2・26.2・26.3 は Java 25 以降が必要です。初回はシステム言語を使用し、未対応なら英語になります。設定先は `config/cheatprogram-open/` です。
 
 互換性、性能、操作性と創作ツールを継続して改善します。各版はビルドを確認し、1.21.4 の画面と建築・パーティクルのプレビューはゲーム内でも確認しています。他の版の動作報告も歓迎します。
 

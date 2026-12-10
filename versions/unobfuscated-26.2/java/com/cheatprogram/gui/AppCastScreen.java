@@ -26,7 +26,7 @@ public final class AppCastScreen extends GuiBase {
     private final TextField search=new TextField(128);
     private final Scroller windowsScroll=new Scroller(),settingsScroll=new Scroller();
     private List<AppCaptureEngine.Window> windows=List.of();
-    private boolean refreshing,closed,binding,relatedOnly;private long generation,nextRefresh;private String status="";
+    private boolean refreshing,closed,binding,relatedOnly,filmQualityExpanded;private long generation,nextRefresh;private String status="";
     public AppCastScreen(Screen parent,AppCast module){super(Lang.t("ui.appcast.title"));this.parent=parent;this.module=module;refresh();}
     private void refresh(){refresh(true);}
     private void refresh(boolean manual){
@@ -85,6 +85,40 @@ public final class AppCastScreen extends GuiBase {
                 for(String line:c.wrap(REG,module.liveStats(),8.5f,w-12)){c.textC(REG,line,right+4,y+11,8.5f,Theme.TEXT_3);y+=14;}
                 c.textC(REG,c.ellipsize(REG,module.unchangedStats(),8.5f,w-12),right+4,y+11,8.5f,Theme.TEXT_3);y+=24;
                 button("cast.follow",module.anchorSetting().name()+" · "+module.anchorSetting().display(),Icon.NAVIGATION,right,y,w,29,!module.anchorSetting().is("appcast_fixed"),module::cycleAnchor);y+=40;
+                BoolSetting ghost = (BoolSetting) module.settings().stream().filter(s -> s.id.equals("ghost")).findFirst().orElseThrow();
+                button("cast.ghost", ghost.name(), Icon.CUBE, right, y, w, 29, ghost.on(), ghost::toggle); y += 38;
+                if (ghost.on()) {
+                    ModeSetting quality = (ModeSetting) module.settings().stream().filter(s -> s.id.equals("filmQuality")).findFirst().orElseThrow();
+                    button("cast.filmQuality", quality.name() + " · " + quality.display(),
+                            filmQualityExpanded ? Icon.CHEVRON_UP : Icon.CHEVRON_DOWN, right, y, w, 29,
+                            filmQualityExpanded, () -> filmQualityExpanded = !filmQualityExpanded); y += 38;
+                    if (filmQualityExpanded) {
+                        for (String option : quality.modes) {
+                            button("cast.filmQuality." + option, Lang.mode(option), quality.is(option) ? Icon.CHECK : null,
+                                    right + 12, y, w - 24, 28, quality.is(option),
+                                    () -> { quality.set(option); filmQualityExpanded = false; }); y += 34;
+                        }
+                    }
+                    for (String line : c.wrap(REG, Lang.t("ui.appcast." + quality.get() + ".hint"), 8.5f, w - 12)) {
+                        c.textC(REG, line, right + 4, y + 11, 8.5f, Theme.TEXT_3); y += 14;
+                    }
+                    y += 8;
+
+                    button("cast.ghost.projector", Lang.t("ui.appcast.projectorSelect"), Icon.TARGET,
+                            right, y, w, 29, module.hasProjectorPosition(), () -> module.beginProjectorSelection(this)); y += 38;
+                    if (module.hasProjectorPosition()) {
+                        button("cast.ghost.autoProjector", Lang.t("ui.appcast.projectorAutomatic"), Icon.REFRESH,
+                                right, y, w, 29, false, module::resetProjectorPosition); y += 38;
+                    }
+                    BoolSetting hidden = (BoolSetting) module.settings().stream().filter(s -> s.id.equals("hideProjector")).findFirst().orElseThrow();
+                    button("cast.ghost.hideProjector", hidden.name(), Icon.EYE, right, y, w, 29, hidden.on(), hidden::toggle); y += 38;
+                    BoolSetting black = (BoolSetting) module.settings().stream().filter(s -> s.id.equals("ghostSuppressBlack")).findFirst().orElseThrow();
+                    button("cast.ghost.black", black.name(), Icon.EYE, right, y, w, 29, black.on(), black::toggle); y += 38;
+                    for (String line : c.wrap(REG, Lang.t("ui.appcast.ghostHint"), 8.5f, w - 12)) {
+                        c.textC(REG, line, right + 4, y + 11, 8.5f, Theme.TEXT_3); y += 14;
+                    }
+                    y += 8;
+                }
                 BoolSetting ambient = (BoolSetting) module.settings().stream().filter(s -> s.id.equals("ambientLight")).findFirst().orElseThrow();
                 button("cast.ambient", ambient.name(), Icon.SPARKLE, right, y, w, 29, ambient.on(), ambient::toggle); y += 38;
                 if (ambient.on()) {
@@ -99,6 +133,7 @@ public final class AppCastScreen extends GuiBase {
                     }
                     y += 8;
                 }
+                if (!ghost.on()) {
                     BoolSetting curved=(BoolSetting)module.settings().stream().filter(s->s.id.equals("curved")).findFirst().orElseThrow();
                     button("cast.curved",curved.name(),Icon.CUBE,right,y,w,29,curved.on(),curved::toggle);y+=38;
                     if(curved.on()){
@@ -110,7 +145,7 @@ public final class AppCastScreen extends GuiBase {
                         }
                         for(String line:c.wrap(REG,Lang.t("ui.appcast.curveHint"),8.5f,w-12)){c.textC(REG,line,right+4,y+11,8.5f,Theme.TEXT_3);y+=14;}y+=8;
                     }
-
+                }
                 ModeSetting backend=(ModeSetting)module.settings().stream().filter(s->s.id.equals("backend")).findFirst().orElseThrow();
                 button("cast.backend",backend.name()+" · "+backend.display(),Icon.EYE,right,y,w,29,false,()->backend.set(backend.modes.get((backend.modes.indexOf(backend.get())+1)%backend.modes.size())));y+=38;
                 for(String id:List.of("nativeResolution","nativeFrameRate","sharp","windowedLiveCompatible")){

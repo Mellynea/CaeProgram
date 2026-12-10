@@ -78,7 +78,7 @@ public final class FloatingSubtitles extends Module implements com.cheatprogram.
 
     public final NumberSetting timeOffset=add(new NumberSetting("timeOffset",0,-10,10,.05,"s"));
 
-    public final ModeSetting anchor=add(new ModeSetting("anchor","lyrics_phrase","lyrics_phrase","lyrics_follow","lyrics_view","lyrics_fixed","lyrics_screen"));
+    public final ModeSetting anchor=add(new ModeSetting("anchor","lyrics_phrase","lyrics_phrase","lyrics_follow","lyrics_view","lyrics_fixed","lyrics_screen","lyrics_random"));
 
     public final BoolSetting translation=add(new BoolSetting("translation",false));
 
@@ -192,6 +192,7 @@ public final class FloatingSubtitles extends Module implements com.cheatprogram.
     private Vec3 followBase;
 
     private SubtitleMotion.Anchor placement;
+    private final VisibleLyricsPlacement randomPlacement = new VisibleLyricsPlacement();
 
     private float baseYaw,displayYaw;
 
@@ -225,7 +226,7 @@ public final class FloatingSubtitles extends Module implements com.cheatprogram.
 
     public void preview(){if(!isEnabled())setEnabled(true);recenter();previewUntil=System.nanoTime()+15_000_000_000L;}
 
-    public void recenter(){placement=null;followBase=displayPosition=null;phrase=unitKey="";leaving=List.of();lastLines=List.of();sungLyrics.clear();lastFrame=0;}
+    public void recenter(){randomPlacement.reset();placement=null;followBase=displayPosition=null;phrase=unitKey="";leaving=List.of();lastLines=List.of();sungLyrics.clear();lastFrame=0;}
 
     public void checkLifecycle(){if(!isEnabled()||!inGame()||!Config.persistenceAllowed()||world!=null&&world!=mc.level){shared.close();sharedScene.reset();world=null;recenter();previewUntil=0;}}
 
@@ -404,7 +405,99 @@ public final class FloatingSubtitles extends Module implements com.cheatprogram.
 
     }
 
+    private boolean renderRandom(Render3D r, long now, List<WorldSubtitleRenderer.Line> raw, boolean status) {
+        if (raw.isEmpty()) return false;
+        float angle = r.cameraObject.yRot() + 180;
+        float tilt = -r.cameraObject.xRot();
+        double margin = .25 + floatAmount.val() + shakeAmount.val() * 2 + (animation.is("lyrics_float") ? .22 : 0);
+        double mainWidth = randomWidth(raw), translatedWidth = randomWidth(translationLines);
+        double mainHeight = randomHeight(raw), translatedHeight = randomHeight(translationLines);
+        double halfWidth = mainWidth * .5 + margin;
+        double halfHeight = mainHeight * .5 + margin;
+        double depth = .12 + floatAmount.val();
+        if (!translationLines.isEmpty()) {
+            halfWidth = Math.max(halfWidth, Math.abs(translationSide.val()) + translatedWidth * .5 + margin);
+            halfHeight = Math.max(halfHeight, Math.abs(translationHeight.val()) + translatedHeight * .5 + margin);
+            depth += Math.abs(translationDepth.val());
+        }
+        float scale = (float)Math.min(1, Math.min(2.6 / halfWidth, Math.min(1.5 / halfHeight, .7 / depth)));
+        scale = Math.max(scale, (float)(.025 / letterHeight.val()));
+        var rotation = new org.joml.Matrix4f().rotateY((float)Math.toRadians(-angle)).rotateX((float)Math.toRadians(tilt));
+        var right = rotation.transformDirection(new org.joml.Vector3f(1, 0, 0));
+        var up = rotation.transformDirection(new org.joml.Vector3f(0, 1, 0));
+        var normal = rotation.transformDirection(new org.joml.Vector3f(0, 0, 1));
+        var look = r.cameraObject.forwardVector();
+        Vec3 player = mc.player.getPosition(r.partialTick);
+        var view = new VisibleLyricsPlacement.View(new org.joml.Vector3d(r.camera.x, r.camera.y, r.camera.z),
+                new org.joml.Vector3d(player.x, player.y, player.z), new org.joml.Vector3d(look.x(), look.y(), look.z()),
+                new org.joml.Vector3d(right.x(), right.y(), right.z()), new org.joml.Vector3d(up.x(), up.y(), up.z()),
+                new org.joml.Vector3d(normal.x(), normal.y(), normal.z()), r.projectionMatrix().mul(r.viewMatrix()));
+        var bounds = new VisibleLyricsPlacement.Bounds(halfWidth * scale, halfHeight * scale, depth * scale);
+        var selected = randomPlacement.select(view, bounds, phrase, now, point -> {
+            Vec3 target = new Vec3(point.x, point.y, point.z);
+            return mc.level.clip(new net.minecraft.world.level.ClipContext(r.camera, target,
+                    net.minecraft.world.level.ClipContext.Block.VISUAL, net.minecraft.world.level.ClipContext.Fluid.NONE,
+                    mc.player)).getType() == net.minecraft.world.phys.HitResult.Type.MISS;
+        });
+        if (selected == null) return false;
+        double age = Math.max(0, (now - changed) / 1e9);
+        String style = status ? "lyrics_fade" : animation.get();
+        var motion = SubtitleMotion.frame(style, age, transition.val());
+        var glyphMotion = new WorldSubtitleRenderer.Motion(style, age,
+                (float)(shakeAmount.val() / Math.max(.06, letterHeight.val())), (float)shakeSpeed.val());
+        List<WorldSubtitleRenderer.Line> lines = randomLines(raw, motion, glyphMotion, scale);
+        float bob = animation.is("lyrics_float") ? (float)Math.sin(now / 1e9 / floatPeriod.val() * Math.PI * 2)
+                * (float)floatAmount.val() * scale : 0;
+        Vec3 actual = new Vec3(selected.x, selected.y + bob, selected.z);
+        var colors = new PaletteText.Style(palette.get(), PaletteText.flowingPhase(now / 1e9, colorPeriod.val(), 1, false, 0));
+        drawRandom(r, actual, angle, tilt, lines, colors, scale);
+        if (!translationLines.isEmpty()) {
+            var at = SubtitleMotion.relative(new SubtitleMotion.Point(actual.x, actual.y, actual.z), angle, tilt, 0,
+                    translationSide.val() * scale, translationHeight.val() * scale, translationDepth.val() * scale);
+            drawRandom(r, new Vec3(at.x(), at.y(), at.z()), angle, tilt,
+                    randomLines(translationLines, motion, WorldSubtitleRenderer.Motion.NONE, scale), colors, scale);
+        }
+        return true;
+    }
+
+    private double randomWidth(List<WorldSubtitleRenderer.Line> lines) {
+        double width = letterHeight.val();
+        for (var line : lines) {
+            int textCount = line.text().codePointCount(0, line.text().length());
+            int layoutCount = line.layoutText().codePointCount(0, line.layoutText().length());
+            double estimate = Math.max(1, Math.max(textCount, layoutCount))
+                    * letterHeight.val() * Math.max(.05, Math.min(8, line.scale())) * 1.12;
+            width = Math.max(width, Math.min(maxWidth.val(), estimate));
+        }
+        return width;
+    }
+
+    private double randomHeight(List<WorldSubtitleRenderer.Line> lines) {
+        double height = Math.max(0, lines.size() - 1) * lineGap.val();
+        for (var line : lines) height += letterHeight.val() * Math.max(.05, Math.min(8, line.scale()));
+        return height;
+    }
+
+    private List<WorldSubtitleRenderer.Line> randomLines(List<WorldSubtitleRenderer.Line> raw,
+            SubtitleMotion.Frame motion, WorldSubtitleRenderer.Motion glyphMotion, float scale) {
+        return raw.stream().map(line -> new WorldSubtitleRenderer.Line(line.text(),
+                line.alpha() * (float)opacity.fraction() * motion.alpha(), line.scale() * motion.scale(),
+                (line.rise() + motion.y()) * scale, line.progress(), line.layoutText(), motion.x() * scale,
+                motion.rotation(), glyphMotion, line.futureOpacity())).toList();
+    }
+
+    private void drawRandom(Render3D r, Vec3 at, float angle, float tilt, List<WorldSubtitleRenderer.Line> lines,
+                            PaletteText.Style colors, float scale) {
+        sharedScene.add(at, angle, tilt, 0, lines, (float)letterHeight.val() * scale,
+                (float)maxWidth.val() * scale, (float)lineGap.val() * scale, false,
+                font.is("lyrics_minecraft_font"), edgeGlow.on() ? (float)glow.fraction() : 0, (float)glowRadius.val(), colors);
+        WorldSubtitleRenderer.draw(r, at, angle, tilt, 0, lines, (float)letterHeight.val() * scale,
+                (float)maxWidth.val() * scale, (float)lineGap.val() * scale, false,
+                font.is("lyrics_minecraft_font"), edgeGlow.on() ? (float)glow.fraction() : 0, (float)glowRadius.val(), colors);
+    }
+
     private boolean renderContent(Render3D r,long now,List<WorldSubtitleRenderer.Line> raw,boolean status){
+        if (anchor.is("lyrics_random")) return renderRandom(r, now, raw, status);
 
         var point=placement.target(distance.val(),side.val(),height.val());
 

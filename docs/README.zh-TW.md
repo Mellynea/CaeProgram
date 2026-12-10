@@ -1,8 +1,14 @@
 # CaeDuex
 
+最新版本：[v1.4](https://github.com/Mellynea/CaeProgram/releases/tag/v1.4)（詳見 [v1.4 發布說明](releases/caeduex-v1.4.md)）。
+
 <p align="center"><a href="../README.md">English</a> | <a href="README.zh-CN.md">中文简体</a> | <strong>中文繁體</strong> | <a href="README.ja.md">日本語</a> | <a href="README.ko.md">한국어</a> | <a href="README.es.md">Español</a> | <a href="README.fr.md">Français</a> | <a href="README.de.md">Deutsch</a></p>
 
-## v1.2 創作更新
+## v1.4 更新亮點
+
+新增 3D 背投膜投影與隨畫面亮區和色彩同步移動的加色體積投影光束；懸浮歌詞新增「隨機區域（8 格內）」選項，確保歌詞始終在玩家視野內且無遮擋；AI 建築支援依任意題材自主設計；完整納入 `v1.3fix` 的原生記憶體與資源清理修復。
+
+## 創作功能
 
 建築預覽新增真實 3D 方塊材料統計、最大長寬高、逐層剖析與第一人稱飛行參觀。AI 建築可使用自己的 API Key，根據文字及參考圖產生完整建築並持續修改。AI 粒子設計可產生原生粒子與運動路徑，提供預覽及獨立 CPS1 配置碼。所有 AI 工作區均支援傳送圖片，圖片只傳送至選定的接口，憑據及圖片不會進入分享配置。AI 控制也可用於伺服器，並遵循目前玩家的權限。
 
@@ -26,9 +32,9 @@ AI 控制頁可連接相容的模型介面，在單人世界執行有界操作�
 
 ## 開始使用
 
-安裝匹配 Minecraft 版本的 Fabric Loader，從 [Releases](https://github.com/Mellivyne/CaeDuex/releases) 下載對應 JAR 放進 `mods`。同時只安裝一個匹配版本。以 **Right Shift** 開啟面板，可在設定中改鍵。
+安裝匹配 Minecraft 版本的 Fabric、Forge 或 NeoForge，從 [Releases](https://github.com/Mellynea/CaeProgram/releases) 下載對應 `caeduex-v1.4-<loader>-mc<version>.jar` 放進 `mods`。同時只安裝一個匹配版本。以 **Right Shift** 開啟面板，可在設定中改鍵。
 
-1.20.1、1.20.4、1.21.4、1.21.10、1.21.11 使用 Java 21 或更新版本；26.1、26.1.1、26.1.2、26.2 使用 Java 25 或更新版本。首次啟動跟隨系統語言，未支援時使用英文。設定儲存在 `config/cheatprogram-open/`。
+1.20.1、1.20.4、1.21.1、1.21.4、1.21.10、1.21.11 使用 Java 21 或更新版本；26.1、26.1.1、26.1.2、26.2、26.3 使用 Java 25 或更新版本。首次啟動跟隨系統語言，未支援時使用英文。設定儲存在 `config/cheatprogram-open/`。
 
 ## 持續更新
 

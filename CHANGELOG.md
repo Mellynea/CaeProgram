@@ -1,5 +1,14 @@
 # Changelog
 
+## v1.4
+
+- Add 3D rear-projection film mode (`ghost`) with Enhanced, Native, and Classic film quality options, black suppression, projector placement, optical-axis occlusion checks, and rear-view mirroring.
+- Add content-responsive volumetric projector light beams (`ProjectorLightSamples` + `ProjectorBeam`) when projector display is enabled, following bright screen highlights and colors with additive blending, depth testing, and bounded 30 Hz CPU sampling.
+- Add **Random visible area (8 blocks)** (`lyrics_random`) placement mode for Floating Subtitles across all supported locales, verifying the full 8-corner bounding box (including translations and motion) stays within 8 blocks, inside the player's viewport, and unobstructed.
+- Replace house-oriented AI building prompts with subject-driven creation prompts (`AiDesignPrompts` / `design_prompts.json`).
+- Include all native-memory, preview/shader cleanup, and building-file overflow fixes from `v1.3fix`.
+- Package and verify all 20 Fabric, Forge, and NeoForge targets for **v1.4**. See [v1.4 release notes](docs/releases/caeduex-v1.4.md).
+
 ## v1.3fix
 
 - Fix repeated native allocations in the Minecraft 1.20.x HUD renderer and missing cleanup of legacy preview buffers (issue #2).

@@ -14,6 +14,8 @@ import com.cheatprogram.parkour.ParkourClient;
 import com.cheatprogram.util.ParticleStudio;
 import com.cheatprogram.util.BuildingProjection;
 import net.minecraft.core.BlockPos;
+import com.cheatprogram.util.WorldBlockTarget;
+import net.minecraft.client.gui.screens.Screen;
 import com.google.gson.*;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.world.level.ClipContext;
@@ -69,6 +71,16 @@ public final class AppCast extends Module implements com.cheatprogram.capture.Sh
         else{if(!p.dimension().equals(sharedDimension()))return;surface=new AppCastPlane(new Vec3(p.x(),p.y(),p.z()),p.width(),p.height(),p.yaw(),p.pitch(),p.roll(),p.curvature(),p.verticalCurve(),p.segments());}
         if (shareLocal.on()) {
             Slot slot = current();
+            if (bool(slot, "ghost", false)) {
+                Vec3 projector = projectorPosition(slot);
+                float illumination = filmIllumination(slot, surface, projector);
+                drawAmbient(renderer, surface, slot, remoteCapture, texture,
+                        illumination * surface.filmExposure(projector));
+                surface.drawGhost(renderer, texture.id(), 1, false, bool(slot, "border", false), 1,
+                        bool(slot, "ghostSuppressBlack", true), projector, illumination, !bool(slot, "hideProjector", true),
+                            mode(slot, "filmQuality", "film_enhanced"), projectorLight(slot, remoteCapture, texture, illumination));
+                return;
+            }
             drawAmbient(renderer, surface, slot, remoteCapture, texture, 1);
         }
         surface.draw(renderer,texture.id(),1,false,false,1);
@@ -84,13 +96,17 @@ public final class AppCast extends Module implements com.cheatprogram.capture.Sh
     private final BoolSetting nativePointer=add(new BoolSetting("nativePointer",true)).visibleWhen(interaction::on);
     private final NumberSetting pointerSpeed=add(new NumberSetting("pointerSpeed",1,.1,5,.05)).visibleWhen(()->interaction.on()&&!nativePointer.on());
     private final ModeSetting anchor=add(new ModeSetting("anchor","appcast_fixed","appcast_fixed","appcast_follow","appcast_view"));
+    private final BoolSetting ghost = add(new BoolSetting("ghost", false));
+    private final ModeSetting filmQuality = add(new ModeSetting("filmQuality", "film_enhanced", "film_enhanced", "film_native", "film_classic")).visibleWhen(ghost::on);
+    private final BoolSetting ghostSuppressBlack = add(new BoolSetting("ghostSuppressBlack", true)).visibleWhen(ghost::on);
+    private final BoolSetting hideProjector = add(new BoolSetting("hideProjector", true)).visibleWhen(ghost::on);
     private final BoolSetting ambientLight = add(new BoolSetting("ambientLight", false));
     private final NumberSetting ambientStrength = add(new NumberSetting("ambientStrength", 100, 5, 200, 5, "%")).visibleWhen(ambientLight::on);
     private final NumberSetting ambientRange = add(new NumberSetting("ambientRange", 6, 1, 16, .25, "m")).visibleWhen(ambientLight::on);
-    private final BoolSetting curved=add(new BoolSetting("curved",false));
-    private final ModeSetting curveAxis=add(new ModeSetting("curveAxis","appcast_curve_horizontal","appcast_curve_horizontal","appcast_curve_vertical")).visibleWhen(curved::on);
-    private final NumberSetting curvature=add(new NumberSetting("curvature",60,-160,160,1,"°")).visibleWhen(curved::on);
-    private final NumberSetting curveSegments=add(new NumberSetting("curveSegments",48,8,128,4)).visibleWhen(curved::on);
+    private final BoolSetting curved=add(new BoolSetting("curved",false)).visibleWhen(()->!ghost.on());
+    private final ModeSetting curveAxis=add(new ModeSetting("curveAxis","appcast_curve_horizontal","appcast_curve_horizontal","appcast_curve_vertical")).visibleWhen(()->!ghost.on()&&curved.on());
+    private final NumberSetting curvature=add(new NumberSetting("curvature",60,-160,160,1,"°")).visibleWhen(()->!ghost.on()&&curved.on());
+    private final NumberSetting curveSegments=add(new NumberSetting("curveSegments",48,8,128,4)).visibleWhen(()->!ghost.on()&&curved.on());
     private final NumberSetting width=add(new SliderNumberSetting("width", 3, .25, 200, .05, "m", .25, 24));
     private final NumberSetting x=add(new SliderNumberSetting("x", 0, -OFFSET_LIMIT, OFFSET_LIMIT, .05, "m", -8, 8));
     private final NumberSetting y=add(new SliderNumberSetting("y", .3, -OFFSET_LIMIT, OFFSET_LIMIT, .05, "m", -8, 8));
@@ -102,10 +118,10 @@ public final class AppCast extends Module implements com.cheatprogram.capture.Sh
     private final BoolSetting nativeResolution=add(new BoolSetting("nativeResolution",true));
     private final NumberSetting resolution=add(new NumberSetting("resolution",8192,320,8192,16,"px")).visibleWhen(()->!nativeResolution.on());
     private final NumberSetting pixelLimit=add(new NumberSetting("pixelLimit",32,1,32,1,"MP")).visibleWhen(()->!nativeResolution.on());
-    private final BoolSetting nativeFrameRate=add(new BoolSetting("nativeFrameRate",true));
-    private final NumberSetting fps=add(new NumberSetting("fps",30,1,120,1)).visibleWhen(()->!nativeFrameRate.on());
+    private final BoolSetting nativeFrameRate=add(new BoolSetting("nativeFrameRate",true)).visibleWhen(()->!ghost.on());
+    private final NumberSetting fps=add(new NumberSetting("fps",30,1,120,1)).visibleWhen(()->!ghost.on()&&!nativeFrameRate.on());
     private final BoolSetting sharp=add(new BoolSetting("sharp",false));
-    private final NumberSetting uploadBudget=add(new NumberSetting("uploadBudget",32,4,128,4,"MiB")).visibleWhen(()->!nativeFrameRate.on());
+    private final NumberSetting uploadBudget=add(new NumberSetting("uploadBudget",32,4,128,4,"MiB")).visibleWhen(()->!ghost.on()&&!nativeFrameRate.on());
     private final NumberSetting opacity=add(new NumberSetting("opacity",100,10,100,5,"%"));
     private final NumberSetting brightness=add(new NumberSetting("brightness",100,10,200,5,"%"));
     private final BoolSetting throughWalls=add(new BoolSetting("throughWalls",false));
@@ -114,18 +130,25 @@ public final class AppCast extends Module implements com.cheatprogram.capture.Sh
     private final List<Slot> slots=new ArrayList<>();private int selectedIndex;private String stored="";private boolean loaded;
     private Object world;private Matrix4f inverseView,viewProjection;private AppCastPlane renderedPointerPlane;private Vec3 renderCamera;private long renderTime,lastExitPress;
     private boolean focusSampled,wasForeground;
-    private String anchorWorld = "";
+    private Slot projectorSlot;
+    private Screen projectorReturn;
+    private WorldBlockTarget.Aim projectorAim;
+    private String projectorAimError;
+    private boolean renderedPointerFilm;
+    private String projectorWorld = "";
     private static final class Slot {
         final String id=UUID.randomUUID().toString();final AppCaptureEngine capture=new AppCaptureEngine();final Map<String,JsonElement> values=new LinkedHashMap<>();
         AppCaptureEngine.Window selected;String title="",process="",sourceKind="window",sourceId="",request="",pending="",status="";long pendingSince,generation;boolean choosing;
         Vec3 base;float baseYaw;float aspect=16f/9f;
-        WorldPoint buildingAnchor;
+        WorldPoint projector, buildingAnchor;
+        final FilmLightPath filmLightPath = new FilmLightPath();
     }
     private record WorldPoint(String world, Vec3 position) {
         private static WorldPoint load(JsonObject screen, String key) {
             try {
                 if (!screen.has(key)) return null;
                 JsonObject data = screen.getAsJsonObject(key);
+                if (key.equals("projector") && (!data.has("rearProjection") || !data.get("rearProjection").getAsBoolean())) return null;
                 String world = data.get("world").getAsString();
                 if (!world.matches("[a-f0-9]{64}")) return null;
                 Vec3 point = new Vec3(data.get("x").getAsDouble(), data.get("y").getAsDouble(), data.get("z").getAsDouble());
@@ -136,8 +159,9 @@ public final class AppCast extends Module implements com.cheatprogram.capture.Sh
             }
         }
 
-        private JsonObject save() {
+        private JsonObject save(boolean projector) {
             JsonObject data = new JsonObject();
+            if (projector) data.addProperty("rearProjection", true);
             data.addProperty("world", world);
             data.addProperty("x", position.x);
             data.addProperty("y", position.y);
@@ -153,7 +177,7 @@ public final class AppCast extends Module implements com.cheatprogram.capture.Sh
     public AppCast(){super("appcast",Category.VISUAL);}
     private static AppCast instance(){return ModuleManager.get(AppCast.class);}
     public static void checkLifecycleAll(){AppCast module=instance();if(module!=null)module.checkLifecycle();}
-    public static void shutdown(){AppCastWindowCompatibility.release();AppCast module=instance();if(module!=null){module.stopSharing();module.leaveInteraction();for(Slot slot:module.slots){slot.generation++;slot.capture.stop();slot.request="";slot.pending="";}}}
+    public static void shutdown(){AppCastWindowCompatibility.release();FilmTextureSampling.release();AppCast module=instance();if(module!=null){module.stopSharing();module.leaveInteraction();for(Slot slot:module.slots){slot.generation++;slot.capture.stop();slot.request="";slot.pending="";}}}
     public static boolean inputActive(){return mc.screen instanceof AppCastInputScreen;}
     public boolean interactionEnabled(){return interaction.on();}
     public void interaction(boolean value){interaction.set(value);if(!value)leaveInteraction();saveCurrent();}
@@ -191,8 +215,9 @@ public final class AppCast extends Module implements com.cheatprogram.capture.Sh
     public void checkLifecycle(){
         if(!Config.persistenceAllowed()){stopSharing();focusSampled=false;AppCastWindowCompatibility.release();if(inputActive())leaveInteraction();for(Slot slot:slots)slot.capture.stop();return;}
         ensureLoaded();Object live=inGame()?mc.level:null;
-        if(world!=live){stopSharing();world=live;anchorWorld=anchorWorldId();focusSampled=false;leaveInteraction();for(Slot slot:slots){slot.generation++;slot.choosing=false;slot.capture.stop();slot.request="";slot.base=null;slot.status="";}inverseView=null;viewProjection=null;renderCamera=null;}
+        if(world!=live){finishProjectorSelection(false);stopSharing();world=live;projectorWorld=projectorWorldId();focusSampled=false;leaveInteraction();for(Slot slot:slots){slot.generation++;slot.choosing=false;slot.capture.stop();slot.request="";slot.base=null;slot.status="";}inverseView=null;viewProjection=null;renderCamera=null;}
         if(live==null||!isEnabled()){if(shared.publishing()||shared.watching()||remotePlacement!=null)stopSharing();focusSampled=false;AppCastWindowCompatibility.release();if(inputActive())leaveInteraction();for(Slot slot:slots)if(slot.capture.running()||!slot.request.isEmpty()){slot.capture.stop();slot.request="";}return;}
+        if (projectorSlot != null && (ParkourClient.screenOpen() || !mc.player.isAlive())) finishProjectorSelection(false);
         boolean foreground=mc.isWindowActive()&&!mc.getWindow().isMinimized();
         boolean resumed=focusSampled&&!wasForeground&&foreground;focusSampled=true;wasForeground=foreground;
         if(inputActive()&&(!interaction.on()||!foreground))leaveInteraction();
@@ -205,20 +230,22 @@ public final class AppCast extends Module implements com.cheatprogram.capture.Sh
             // failure is handled separately by the capture watchdog.
         }
     }
-    @Override public void onDisable(){stopSharing();focusSampled=false;leaveInteraction();AppCastWindowCompatibility.release();for(Slot slot:slots){slot.generation++;slot.capture.stop();slot.request="";slot.choosing=false;}}
+    @Override public void onDisable(){finishProjectorSelection(false);stopSharing();focusSampled=false;leaveInteraction();AppCastWindowCompatibility.release();for(Slot slot:slots){slot.generation++;slot.capture.stop();slot.request="";slot.choosing=false;}}
     @Override public void onEnable(){checkLifecycle();}
     @Override public void onTick(){
         checkLifecycle();if(!inGame()||!Config.persistenceAllowed())return;saveCurrent();updateSharedPlacement();if(!shared.watching()&&remotePlacement!=null){remotePlacement=null;remoteCapture.stop();}
         for(Slot slot:slots){if(!visibleInWorld(slot))continue;ensureBase(slot);if(slot.selected==null){resolve(slot);continue;}
             boolean broadcasting=slot==sharedSlot&&shared.publishing();
             boolean nativeSize=broadcasting?shared.quality()==SharedCastVideo.Quality.SOURCE:bool(slot,"nativeResolution",true);
+            boolean film=bool(slot,"ghost",false);
             int edge=nativeSize?8192:number(slot,"resolution",8192),pixels=nativeSize?33554432:number(slot,"pixelLimit",32)*1048576,rate=bool(slot,"nativeFrameRate",true)?0:number(slot,"fps",30);
             if(broadcasting){edge=shared.quality()==SharedCastVideo.Quality.SOURCE?8192:1920;pixels=33554432;rate=shared.quality().frameRate();}
+            if(film)rate=0;
             boolean allow=interaction.on()&&!slot.selected.desktop();String backend=mode(slot,"backend","appcast_auto");
             String signature=slot.selected.sourceKey()+":"+edge+":"+pixels+":"+rate+":"+allow+":"+backend+":"+nativeSize;
             slot.capture.sharp(bool(slot,"sharp",false));
             slot.capture.uploadBudget(number(slot,"uploadBudget",32));
-            slot.capture.nativeFrameRate(bool(slot,"nativeFrameRate",true));
+            slot.capture.nativeFrameRate(film||bool(slot,"nativeFrameRate",true));
             if(!signature.equals(slot.request)){long now=System.nanoTime();if(!signature.equals(slot.pending)){slot.pending=signature;slot.pendingSince=now;}
                 if(slot.request.isEmpty()||now-slot.pendingSince>=350_000_000L){slot.request=signature;slot.status="";slot.capture.start(slot.selected,edge,rate,nativeSize,pixels,allow,backend);}}
         }
@@ -237,9 +264,9 @@ public final class AppCast extends Module implements com.cheatprogram.capture.Sh
         };
     }
     private void ensureLoaded(){
-        if(loaded&&stored.equals(screens.get()))return;stopSharing();leaveInteraction();for(Slot slot:slots)slot.capture.stop();slots.clear();
-        try{if(!screens.get().isBlank()){JsonArray entries=JsonParser.parseString(screens.get()).getAsJsonArray();for(JsonElement element:entries){if(slots.size()>=128)break;JsonObject object=element.getAsJsonObject();Slot slot=new Slot();slot.title=object.has("title")?object.get("title").getAsString():"";slot.process=object.has("process")?object.get("process").getAsString():"";slot.sourceKind=object.has("sourceKind")&&object.get("sourceKind").getAsString().equals("monitor")?"monitor":"window";slot.sourceId=object.has("sourceId")?object.get("sourceId").getAsString():"";slot.buildingAnchor=WorldPoint.load(object,"buildingAnchor");
-            if(object.has("settings")){JsonObject values=object.getAsJsonObject("settings");for(Setting<?> setting:settings())if(perScreen(setting)&&values.has(setting.id))slot.values.put(setting.id,values.get(setting.id).deepCopy());}slots.add(slot);}}}catch(RuntimeException ignored){slots.clear();}
+        if(loaded&&stored.equals(screens.get()))return;finishProjectorSelection(false);stopSharing();leaveInteraction();for(Slot slot:slots)slot.capture.stop();slots.clear();
+        try{if(!screens.get().isBlank()){JsonArray entries=JsonParser.parseString(screens.get()).getAsJsonArray();for(JsonElement element:entries){if(slots.size()>=128)break;JsonObject object=element.getAsJsonObject();Slot slot=new Slot();slot.title=object.has("title")?object.get("title").getAsString():"";slot.process=object.has("process")?object.get("process").getAsString():"";slot.sourceKind=object.has("sourceKind")&&object.get("sourceKind").getAsString().equals("monitor")?"monitor":"window";slot.sourceId=object.has("sourceId")?object.get("sourceId").getAsString():"";slot.projector=WorldPoint.load(object,"projector");slot.buildingAnchor=WorldPoint.load(object,"buildingAnchor");
+            if(object.has("settings"))for(var entry:object.getAsJsonObject("settings").entrySet())slot.values.put(entry.getKey(),entry.getValue().deepCopy());slots.add(slot);}}}catch(RuntimeException ignored){slots.clear();}
         if(slots.isEmpty()){Slot initial=new Slot();initial.title=windowTitle.get();initial.process=windowProcess.get();for(Setting<?> setting:settings())if(perScreen(setting))initial.values.put(setting.id,setting.save());slots.add(initial);}
         selectedIndex=Math.max(0,Math.min(selectedIndex,slots.size()-1));loaded=true;stored=screens.get();loadCurrent();
     }
@@ -259,7 +286,7 @@ public final class AppCast extends Module implements com.cheatprogram.capture.Sh
         if(slot.base!=null&&!mode(slot,"anchor","appcast_fixed").equals(anchor.get()))placeAhead(slot);
         for(Setting<?> setting:settings())if(perScreen(setting)){JsonElement value=setting.save();if(!value.equals(slot.values.get(setting.id))){slot.values.put(setting.id,value);changed=true;}}
         if(changed)saveScreens();}
-    private void saveScreens(){if(!Config.persistenceAllowed())return;JsonArray array=new JsonArray();for(Slot slot:slots){JsonObject object=new JsonObject(),values=new JsonObject();object.addProperty("title",slot.title);object.addProperty("process",slot.process);object.addProperty("sourceKind",slot.sourceKind);object.addProperty("sourceId",slot.sourceId);if(slot.buildingAnchor!=null)object.add("buildingAnchor",slot.buildingAnchor.save());slot.values.forEach((id,value)->values.add(id,value.deepCopy()));object.add("settings",values);array.add(object);}
+    private void saveScreens(){if(!Config.persistenceAllowed())return;JsonArray array=new JsonArray();for(Slot slot:slots){JsonObject object=new JsonObject(),values=new JsonObject();object.addProperty("title",slot.title);object.addProperty("process",slot.process);object.addProperty("sourceKind",slot.sourceKind);object.addProperty("sourceId",slot.sourceId);if(slot.projector!=null)object.add("projector",slot.projector.save(true));if(slot.buildingAnchor!=null)object.add("buildingAnchor",slot.buildingAnchor.save(false));slot.values.forEach((id,value)->values.add(id,value.deepCopy()));object.add("settings",values);array.add(object);}
         String next=GSON.toJson(array);if(!next.equals(stored)){stored=next;screens.set(next);Config.markDirty();}}
     public List<ScreenEntry> screenEntries() {
         ensureLoaded();
@@ -268,7 +295,7 @@ public final class AppCast extends Module implements com.cheatprogram.capture.Sh
             Slot slot = slots.get(i);
             String title = slot.title;
             if (title.isBlank()) {
-                title = Lang.t(slot.buildingAnchor != null
+                title = Lang.t(slot.buildingAnchor != null && bool(slot, "ghost", false)
                         ? "ui.appcast.stageScreen" : "ui.appcast.unassigned");
             }
             result.add(new ScreenEntry(i, title, statusKey(slot), i == selectedIndex));
@@ -329,7 +356,7 @@ public final class AppCast extends Module implements com.cheatprogram.capture.Sh
     }
     private void placeAhead(Slot slot){if(!inGame())return;slot.buildingAnchor=null;slot.base=mc.player.getEyePosition();slot.baseYaw=mc.player.getYRot();slot.values.put("x",new JsonPrimitive(0));slot.values.put("y",new JsonPrimitive(.3));slot.values.put("z",new JsonPrimitive(3));slot.values.put("yaw",new JsonPrimitive(wrap(180+slot.baseYaw)));if(slot==slots.get(selectedIndex)){x.set(0d);y.set(.3d);z.set(3d);yaw.set(wrap(180+slot.baseYaw));}}
     private boolean visibleInWorld(Slot slot) {
-        return slot.buildingAnchor == null || slot.buildingAnchor.world().equals(anchorWorld);
+        return slot.buildingAnchor == null || slot.buildingAnchor.world().equals(projectorWorld);
     }
 
     private void ensureBase(Slot slot) {
@@ -346,21 +373,22 @@ public final class AppCast extends Module implements com.cheatprogram.capture.Sh
     public boolean addBuildingProjection(BlockPos origin, BuildingProjection projection) {
         if (!inGame() || !Config.persistenceAllowed()) return false;
         checkLifecycle();
-        if (anchorWorld.isEmpty()) return false;
+        if (projectorWorld.isEmpty()) return false;
         saveCurrent();
         Vec3 position = new Vec3(origin.getX() + projection.x(), origin.getY() + projection.y(),
                 origin.getZ() + projection.z());
         for (int index = 0; index < slots.size(); index++) {
             WorldPoint existing = slots.get(index).buildingAnchor;
-            if (existing != null && existing.world().equals(anchorWorld)
+            if (existing != null && existing.world().equals(projectorWorld)
                     && existing.position().distanceToSqr(position) < .0001) {
                 selectScreen(index);
+                if (projection.film()) setEnabled(true);
                 return true;
             }
         }
         Slot slot = current();
         boolean reuseEmpty = slots.size() == 1 && slot.title.isBlank() && slot.buildingAnchor == null
-                && slot.selected == null;
+                && slot.selected == null && slot.projector == null;
         if (!reuseEmpty && slots.size() >= 128) return false;
         leaveInteraction();
         if (!reuseEmpty) {
@@ -368,7 +396,7 @@ public final class AppCast extends Module implements com.cheatprogram.capture.Sh
             slots.add(slot);
             selectedIndex = slots.size() - 1;
         }
-        slot.buildingAnchor = new WorldPoint(anchorWorld, position);
+        slot.buildingAnchor = new WorldPoint(projectorWorld, position);
         slot.base = position;
         slot.baseYaw = 0;
         slot.values.put("anchor", new JsonPrimitive("appcast_fixed"));
@@ -376,6 +404,10 @@ public final class AppCast extends Module implements com.cheatprogram.capture.Sh
         slot.values.put("yaw", new JsonPrimitive(projection.yaw()));
         for (String setting : List.of("x", "y", "z", "pitch", "roll")) slot.values.put(setting, new JsonPrimitive(0));
         for (String setting : List.of("curved", "throughWalls", "border")) slot.values.put(setting, new JsonPrimitive(false));
+        slot.values.put("ghost", new JsonPrimitive(projection.film()));
+        slot.values.put("filmQuality", new JsonPrimitive("film_enhanced"));
+        slot.values.put("ghostSuppressBlack", new JsonPrimitive(true));
+        slot.values.put("hideProjector", new JsonPrimitive(true));
         slot.values.put("nativeResolution", new JsonPrimitive(true));
         slot.values.put("nativeFrameRate", new JsonPrimitive(true));
         slot.values.put("ambientLight", new JsonPrimitive(true));
@@ -385,11 +417,36 @@ public final class AppCast extends Module implements com.cheatprogram.capture.Sh
         slot.values.put("brightness", new JsonPrimitive(100));
         loadCurrent();
         saveScreens();
+        if (projection.film()) setEnabled(true);
         return true;
     }
 
     public void placeInFront(){placeAhead(current());saveCurrent();}
-    private String anchorWorldId() {
+    public boolean peppersGhost(){return ghost.on();}
+
+    public void beginProjectorSelection(Screen previous) {
+        if (!inGame() || !ghost.on() || !Config.persistenceAllowed()) return;
+        if (!isEnabled()) setEnabled(true);
+        projectorSlot = current();
+        projectorReturn = previous;
+        projectorAim = null;
+        projectorAimError = null;
+        ParkourClient.open(null);
+    }
+
+    public boolean hasProjectorPosition() { return projectorPosition(current()) != null; }
+
+    public void resetProjectorPosition() {
+        current().projector = null;
+        saveScreens();
+    }
+
+    private Vec3 projectorPosition(Slot slot) {
+        var point = slot.projector;
+        return point != null && point.world().equals(projectorWorld) ? point.position() : null;
+    }
+
+    private String projectorWorldId() {
         if (!inGame()) return "";
         String key = ParticleStudio.worldKey() + "|" + sharedDimension();
         try {
@@ -400,22 +457,90 @@ public final class AppCast extends Module implements com.cheatprogram.capture.Sh
         }
     }
 
+    private void finishProjectorSelection(boolean returnToPanel) {
+        if (projectorSlot == null) return;
+        Screen previous = projectorReturn;
+        projectorSlot = null;
+        projectorReturn = null;
+        projectorAim = null;
+        projectorAimError = null;
+        if (returnToPanel && inGame()) ParkourClient.open(previous);
+    }
+
+    public static boolean projectorSelectionKey(int key, int action) {
+        AppCast module = instance();
+        return module != null && module.isEnabled() && inGame() && module.projectorKey(key, action);
+    }
+
+    private boolean projectorKey(int key, int action) {
+        if (projectorSlot == null || ParkourClient.screenOpen()) return false;
+        if (key != GLFW.GLFW_KEY_F && key != GLFW.GLFW_KEY_ESCAPE) return false;
+        if (action != GLFW.GLFW_PRESS) return true;
+        if (key == GLFW.GLFW_KEY_ESCAPE) {
+            finishProjectorSelection(true);
+        } else if (projectorAim != null && projectorAimError == null && !projectorWorld.isEmpty()) {
+            projectorSlot.projector = new WorldPoint(projectorWorld, projectorAim.point());
+            saveScreens();
+            finishProjectorSelection(true);
+        }
+        return true;
+    }
+
+    private void drawProjectorSelection(Render3D renderer) {
+        if (projectorSlot == null || ParkourClient.screenOpen()) return;
+        Vec3 origin = renderer.camera;
+        projectorAim = WorldBlockTarget.pick(mc.level, mc.player, origin,
+                renderer.crosshair().subtract(origin).normalize(), 8, true);
+        if (projectorAim == null) return;
+        AppCastPlane film = plane(projectorSlot, renderer.partialTick);
+        projectorAimError = filmProjectorProblem(film, projectorAim.point());
+        renderer.begin();
+        try {
+            renderer.box(new AABB(projectorAim.block()).inflate(.003),
+                    projectorAimError == null ? 0x12FFFFFF : 0x20FF6060,
+                    projectorAimError == null ? 0xEFFFFFFF : 0xEFFF7777, 1);
+        } finally {
+            renderer.end();
+        }
+    }
+
+    @Override public void onRender2D(com.cheatprogram.hud.HudContext hud) {
+        if (projectorSlot == null || ParkourClient.screenOpen()) return;
+        float w = Math.min(360, hud.width - 20), x = (hud.width - w) / 2;
+        hud.panel(x, hud.height - 76, w, 29, 11);
+        String hint = Lang.t(projectorAimError == null ? "ui.appcast.projectorSelectHint" : projectorAimError);
+        hud.c.textMid(Fonts.Face.MEDIUM, hud.c.ellipsize(Fonts.Face.MEDIUM, hint, 10, w - 16),
+                hud.width / 2, hud.height - 62, 10, projectorAimError == null ? 0xFFFFFFFF : 0xFFFFB4B4);
+    }
+
+    private String filmProjectorProblem(AppCastPlane film, Vec3 position) {
+        if (!film.validFilmProjector(position)) return "ui.appcast.projectorWrongSide";
+        return FilmLightPath.unobstructed(mc.level, mc.player, position, film.center())
+                ? null : "ui.appcast.projectorBlocked";
+    }
+
+    private float filmIllumination(Slot slot, AppCastPlane film, Vec3 projector) {
+        if (projector == null) projector = film.defaultFilmProjector();
+        if (!film.validFilmProjector(projector)) return 0;
+        return slot.filmLightPath.clear(mc.level, mc.player, projector, film.center()) ? 1 : 0;
+    }
+
     public AppCastPlane plane(float partial){saveCurrent();return plane(current(),partial);}
     public AppCastPlane planeForScreen(int index,float partial){ensureLoaded();saveCurrent();int wanted=index==-1?selectedIndex:index;return wanted<0||wanted>=slots.size()?null:plane(slots.get(wanted),partial);}
-    private AppCastPlane plane(Slot slot,float partial){float width=(float)decimal(slot,"width",3),angle=(float)decimal(slot,"yaw",180),tilt=(float)decimal(slot,"pitch",0);if(mode(slot,"anchor","appcast_fixed").equals("appcast_view")&&inGame()){var camera=mc.gameRenderer.getMainCamera();angle=(float)wrap(180+camera.getYRot()+wrap(angle-(180+slot.baseYaw)));tilt=(float)wrap(-camera.getXRot()+tilt);}if(slot.buildingAnchor!=null)width=Math.min(width,width*slot.aspect/(16f/9f));return new AppCastPlane(center(slot,partial),width,width/slot.aspect,angle,tilt,(float)decimal(slot,"roll",0),bool(slot,"curved",false)?(float)decimal(slot,"curvature",60):0,mode(slot,"curveAxis","appcast_curve_horizontal").equals("appcast_curve_vertical"),(int)decimal(slot,"curveSegments",48));}
+    private AppCastPlane plane(Slot slot,float partial){float width=(float)decimal(slot,"width",3),angle=(float)decimal(slot,"yaw",180),tilt=(float)decimal(slot,"pitch",0);if(mode(slot,"anchor","appcast_fixed").equals("appcast_view")&&inGame()){var camera=mc.gameRenderer.getMainCamera();angle=(float)wrap(180+camera.getYRot()+wrap(angle-(180+slot.baseYaw)));tilt=(float)wrap(-camera.getXRot()+tilt);}if(slot.buildingAnchor!=null)width=Math.min(width,width*slot.aspect/(16f/9f));return new AppCastPlane(center(slot,partial),width,width/slot.aspect,angle,tilt,(float)decimal(slot,"roll",0),!bool(slot,"ghost",false)&&bool(slot,"curved",false)?(float)decimal(slot,"curvature",60):0,mode(slot,"curveAxis","appcast_curve_horizontal").equals("appcast_curve_vertical"),(int)decimal(slot,"curveSegments",48));}
     public void resize(double factor){width.set(width.val()*factor);saveCurrent();}
     public void rotate(double dx,double dy,boolean rolling){if(rolling)roll.set(wrap(roll.val()+dx));else{yaw.set(wrap(yaw.val()+dx));pitch.set(wrap(pitch.val()+dy));}saveCurrent();}
     public void moveDepth(double amount){AppCastPlane plane=plane(1);setCenter(plane.center().add(plane.normal().scale(amount)));}
     public Vec3 renderCamera(){return renderCamera;}
-    public double[] pointerPosition(double u,double v){if(viewProjection==null||renderCamera==null||renderedPointerPlane==null||System.nanoTime()-renderTime>500_000_000L)return null;Vec3 point=renderedPointerPlane.point(u,v).subtract(renderCamera);Vector4f projected=new Vector4f((float)point.x,(float)point.y,(float)point.z,1).mul(viewProjection);if(projected.w<=.00001)return null;return new double[]{(projected.x/projected.w*.5+.5)*mc.getWindow().getWidth(),(.5-projected.y/projected.w*.5)*mc.getWindow().getHeight()};}
+    public double[] pointerPosition(double u,double v){if(viewProjection==null||renderCamera==null||renderedPointerPlane==null||System.nanoTime()-renderTime>500_000_000L)return null;Vec3 point=(renderedPointerFilm?renderedPointerPlane.filmPoint(renderedPointerPlane.filmU(renderCamera,u),v):renderedPointerPlane.point(u,v)).subtract(renderCamera);Vector4f projected=new Vector4f((float)point.x,(float)point.y,(float)point.z,1).mul(viewProjection);if(projected.w<=.00001)return null;return new double[]{(projected.x/projected.w*.5+.5)*mc.getWindow().getWidth(),(.5-projected.y/projected.w*.5)*mc.getWindow().getHeight()};}
     public Vec3 screenRay(double guiX,double guiY){return screenRayFraction(guiX/Math.max(1,mc.getWindow().getGuiScaledWidth()),guiY/Math.max(1,mc.getWindow().getGuiScaledHeight()));}
     private Vec3 screenRayFraction(double sx,double sy){if(inverseView==null||renderCamera==null||System.nanoTime()-renderTime>500_000_000L)return null;Vector4f near=new Vector4f((float)sx*2-1,1-(float)sy*2,-1,1).mul(inverseView),far=new Vector4f((float)sx*2-1,1-(float)sy*2,1,1).mul(inverseView);if(Math.abs(near.w)<.000001||Math.abs(far.w)<.000001)return null;return new Vec3(far.x/far.w-near.x/near.w,far.y/far.w-near.y/near.w,far.z/far.w-near.z/near.w).normalize();}
     public AppCastPlane.Hit aimHit(){return hit(current(),screenRayFraction(.5,.5));}
-    private AppCastPlane.Hit hit(Slot slot,Vec3 ray){if(ray==null||renderCamera==null||mc.level==null||mc.player==null)return null;AppCastPlane plane=plane(slot,1);AppCastPlane.Hit hit=plane.pick(renderCamera,ray,true);if(hit==null)return null;Vec3 target=plane.point(hit.u(),hit.v());if(!bool(slot,"throughWalls",false)){
+    private AppCastPlane.Hit hit(Slot slot,Vec3 ray){if(ray==null||renderCamera==null||mc.level==null||mc.player==null)return null;AppCastPlane plane=plane(slot,1);boolean film=bool(slot,"ghost",false);if(film&&filmIllumination(slot,plane,projectorPosition(slot))==0)return null;AppCastPlane.Hit hit=film?plane.pickGhost(renderCamera,ray,true):plane.pick(renderCamera,ray,true);if(hit==null)return null;Vec3 target=film?plane.filmPoint(hit.u(),hit.v()):plane.point(hit.u(),hit.v());if(!bool(slot,"throughWalls",false)){
             var block=mc.level.clip(new ClipContext(renderCamera,target,ClipContext.Block.COLLIDER,ClipContext.Fluid.NONE,mc.player));
             if(block.getType()!=HitResult.Type.MISS&&block.getLocation().distanceToSqr(renderCamera)+.02<target.distanceToSqr(renderCamera))return null;
         }
-        return hit;
+        return film ? new AppCastPlane.Hit(plane.filmU(renderCamera,hit.u()),hit.v(),hit.distance()) : hit;
     }
     private record InteractionTarget(Slot slot,AppCastPlane.Hit hit) { }
     private InteractionTarget interactionTarget(Vec3 ray){
@@ -433,7 +558,7 @@ public final class AppCast extends Module implements com.cheatprogram.capture.Sh
         if(target==null)return;Slot chosen=target.slot();AppCastPlane.Hit best=target.hit();
         // Do not click through a visible desktop or a reconnecting surface.
         if(chosen.selected==null||chosen.selected.desktop()||!chosen.capture.inputReady())return;
-        selectScreen(slots.indexOf(chosen));renderedPointerPlane=plane(chosen,1);KeyMapping.releaseAll();
+        selectScreen(slots.indexOf(chosen));renderedPointerPlane=plane(chosen,1);renderedPointerFilm=bool(chosen,"ghost",false);KeyMapping.releaseAll();
         lastExitPress=0;
         mc.setScreen(new AppCastInputScreen(this,best.u(),best.v()));}
     public void leaveInteraction(){releaseInput();if(inputActive())mc.setScreen(null);KeyMapping.releaseAll();}
@@ -466,21 +591,39 @@ public final class AppCast extends Module implements com.cheatprogram.capture.Sh
                 if (!visibleInWorld(slot) || shared.watching() && slot.title.isBlank()) continue;
                 AppCaptureEngine.Texture texture = image(slot);
                 AppCastPlane surface = plane(slot, renderer.partialTick);
+                boolean film = bool(slot, "ghost", false);
                 if (slot == slots.get(selectedIndex)) {
                     renderedPointerPlane = surface;
+                    renderedPointerFilm = film;
                 }
                 float opacity = (float) decimal(slot, "opacity", 100) / 100;
                 float brightness = (float) decimal(slot, "brightness", 100) / 100;
                 boolean throughWalls = bool(slot, "throughWalls", false);
                 boolean border = bool(slot, "border", false) || mc.screen instanceof com.cheatprogram.gui.AppCastEditorScreen;
-                drawAmbient(renderer, surface, slot, slot.capture, texture, opacity * brightness);
-                surface.draw(renderer, texture == null ? null : texture.id(), opacity, throughWalls, border, brightness);
-
+                if (film) {
+                    Vec3 projector = projectorPosition(slot);
+                    float illumination = filmIllumination(slot, surface, projector);
+                    drawAmbient(renderer, surface, slot, slot.capture, texture,
+                            opacity * brightness * illumination * surface.filmExposure(projector));
+                    surface.drawGhost(renderer, texture == null ? null : texture.id(), opacity, throughWalls, border,
+                            brightness, bool(slot, "ghostSuppressBlack", true), projector, illumination, !bool(slot, "hideProjector", true),
+                            mode(slot, "filmQuality", "film_enhanced"), projectorLight(slot, slot.capture, texture, illumination));
+                } else {
+                    drawAmbient(renderer, surface, slot, slot.capture, texture, opacity * brightness);
+                    surface.draw(renderer, texture == null ? null : texture.id(), opacity, throughWalls, border, brightness);
+                }
             }
             drawShared(renderer);
+            drawProjectorSelection(renderer);
         } finally {
             state.restore();
         }
+    }
+
+    private com.cheatprogram.capture.ProjectorLightSamples projectorLight(Slot slot, AppCaptureEngine capture,
+                                                                         AppCaptureEngine.Texture texture, float illumination) {
+        return texture != null && illumination > 0 && !bool(slot, "hideProjector", true)
+                ? capture.projectorLightSamples(System.nanoTime()) : null;
     }
 
     private void drawAmbient(Render3D renderer, AppCastPlane surface, Slot slot, AppCaptureEngine capture,

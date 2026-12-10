@@ -1,8 +1,14 @@
 # CaeDuex
 
+최신 릴리스: [v1.4](https://github.com/Mellynea/CaeProgram/releases/tag/v1.4) ([릴리스 노트](releases/caeduex-v1.4.md))
+
 <p align="center"><a href="../README.md">English</a> | <a href="README.zh-CN.md">中文简体</a> | <a href="README.zh-TW.md">中文繁體</a> | <a href="README.ja.md">日本語</a> | <strong>한국어</strong> | <a href="README.es.md">Español</a> | <a href="README.fr.md">Français</a> | <a href="README.de.md">Deutsch</a></p>
 
-## v1.2 창작 기능
+## v1.4 주요 업데이트
+
+3D 후면 투사 필름과 화면의 밝은 영역·색상을 실시간으로 따라가는 가산 볼륨 프로젝터 광선을 추가했습니다. 떠 있는 가사에 **무작위 가시 영역 (8블록 이내)** 모드를 추가해 시야 내 가려지지 않는 위치에만 표시합니다. AI 건축 프롬프트를 자유 주제 설계로 개선하고 `v1.3fix`의 네이티브 메모리 수정도 모두 포함했습니다.
+
+## 창작 기능
 
 건축 미리보기에 실제 3D 블록 재료 수량, 최대 크기, 층별 단면 분석 및 1인칭 비행 관람을 추가했습니다. AI 건축은 자신의 API 키로 텍스트와 참고 이미지를 사용해 건축물을 생성하고 반복 수정합니다. AI 입자 설계는 실제 입자와 경로를 미리 보고 독립 CPS1 설정 코드를 생성합니다. 모든 AI 작업 공간에서 이미지를 첨부할 수 있습니다. 이미지는 선택한 엔드포인트에만 전송되며 인증 정보와 이미지는 공유 설정에 포함되지 않습니다. AI Control은 현재 플레이어의 권한에 따라 서버에서도 사용할 수 있습니다.
 
@@ -24,9 +30,9 @@
 
 ## 설치 및 업데이트
 
-해당 버전의 Fabric Loader를 설치하고 [Releases](https://github.com/Mellivyne/CaeDuex/releases)의 동일한 버전 JAR를 `mods`에 넣으세요. 본체 JAR는 한 번에 하나만 설치합니다. **Right Shift**로 패널을 열고 설정에서 키를 바꿀 수 있습니다.
+해당 버전의 Fabric, Forge 또는 NeoForge를 설치하고 [Releases](https://github.com/Mellynea/CaeProgram/releases)에서 일치하는 `caeduex-v1.4-<loader>-mc<version>.jar`를 `mods`에 넣으세요. 본체 JAR는 한 번에 하나만 설치합니다. **Right Shift**로 패널을 열고 설정에서 키를 바꿀 수 있습니다.
 
-1.20.1, 1.20.4, 1.21.4, 1.21.10, 1.21.11은 Java 21 이상, 26.1, 26.1.1, 26.1.2, 26.2는 Java 25 이상이 필요합니다. 처음에는 시스템 언어를 사용하며 지원하지 않으면 영어를 사용합니다. 설정은 `config/cheatprogram-open/`에 저장됩니다.
+1.20.1, 1.20.4, 1.21.1, 1.21.4, 1.21.10, 1.21.11은 Java 21 이상, 26.1, 26.1.1, 26.1.2, 26.2, 26.3은 Java 25 이상이 필요합니다. 처음에는 시스템 언어를 사용하며 지원하지 않으면 영어를 사용합니다. 설정은 `config/cheatprogram-open/`에 저장됩니다.
 
 호환성, 성능, 조작감과 창작 기능을 계속 개선합니다. 모든 명시 버전은 빌드 검사를 통과했고 1.21.4의 인터페이스와 건축·파티클 미리보기도 게임 안에서 확인했습니다. 다른 버전의 실제 동작 피드백도 환영합니다.
 

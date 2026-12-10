@@ -1,10 +1,19 @@
 # CaeDuex
 
+最新版本：[v1.4](https://github.com/Mellynea/CaeProgram/releases/tag/v1.4)（详见 [v1.4 发布说明](releases/caeduex-v1.4.md)）。
+
 <p align="center"><a href="../README.md">English</a> | <strong>中文简体</strong> | <a href="README.zh-TW.md">中文繁體</a> | <a href="README.ja.md">日本語</a> | <a href="README.ko.md">한국어</a> | <a href="README.es.md">Español</a> | <a href="README.fr.md">Français</a> | <a href="README.de.md">Deutsch</a></p>
 
-## v1.2 创作更新
+## v1.4 更新亮点
 
-建筑预览新增真实 3D 方块材料统计、最大长宽高、逐层剖析与第一人称飞行参观。AI 建筑可使用自己的 API Key，根据文字和参考图生成完整建筑并持续修改。AI 粒子设计可生成原生粒子与运动路径，提供预览及独立 CPS1 配置码。所有 AI 工作区均支持发送图片，图片只发往所选接口，账号凭据及图片不进入分享配置。AI 控制也可用于服务器，并遵循当前玩家的权限。
+- **3D 投屏与真实投影光线**：支持 45° 光学背投膜模式，提供增强、原生、经典画质、黑底抑制、投影仪定位与光路遮挡检测。开启投影仪显示（关闭「隐藏投影仪」）后，镜头会向屏幕发光区域投射随亮区位置与颜色同步移动的加色体积光束，并限制采样与绘制开销。
+- **悬浮字幕随机区域（8 格内）**：新增「随机区域（8 格内）」定位选项，完整检查主歌词、译文和动画位移的包围盒，确保歌词始终位于玩家 8 格以内、视野范围内且不被方块遮挡。
+- **任意题材 AI 建筑设计**：重构 AI 建筑提示词，支持按任意题材（船只、森林、雕塑、图片还原、建筑等）自主规划。
+- **原生内存与稳定性修复**：完整包含 `v1.3fix` 的 1.20.x 原生缓冲区复用、预览/着色器清理与建筑文件尺寸溢出校验修复。
+
+## 创作功能
+
+建筑预览支持真实 3D 方块材料统计、最大长宽高、逐层剖析与第一人称飞行参观。AI 建筑可使用自己的 API Key，根据文字和参考图生成完整建筑并持续修改。AI 粒子设计可生成原生粒子与运动路径，提供预览及独立 CPS1 配置码。所有 AI 工作区均支持发送图片，图片只发往所选接口，账号凭据及图片不进入分享配置。AI 控制也可用于服务器，并遵循当前玩家的权限。
 
 ## AI 控制与 AI 玩家
 
@@ -26,9 +35,9 @@ AI 控制页可连接兼容的模型接口，在单人世界内执行有界操�
 
 ## 开始使用
 
-安装匹配 Minecraft 版本的 Fabric Loader，从 [Releases](https://github.com/Mellivyne/CaeDuex/releases) 下载对应 JAR 放进 `mods`。同时只安装一个匹配版本。按 **Right Shift** 打开面板，可在设置中改键。
+安装匹配 Minecraft 版本的 Fabric、Forge 或 NeoForge，从 [Releases](https://github.com/Mellynea/CaeProgram/releases) 下载对应 `caeduex-v1.4-<loader>-mc<version>.jar` 放进 `mods`。同时只安装一个匹配版本。按 **Right Shift** 打开面板，可在设置中改键。
 
-1.20.1、1.20.4、1.21.4、1.21.10、1.21.11 使用 Java 21 或更新版本；26.1、26.1.1、26.1.2、26.2 使用 Java 25 或更新版本。首次启动跟随系统语言，未支持的语言回退到英文。设置保存在 `config/cheatprogram-open/`。
+1.20.1、1.20.4、1.21.1、1.21.4、1.21.10、1.21.11 使用 Java 21 或更新版本；26.1、26.1.1、26.1.2、26.2、26.3 使用 Java 25 或更新版本。首次启动跟随系统语言，未支持的语言回退到英文。设置保存在 `config/cheatprogram-open/`。
 
 ## 持续更新
 

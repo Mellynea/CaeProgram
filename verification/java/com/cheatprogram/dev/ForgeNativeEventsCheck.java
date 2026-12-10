@@ -148,6 +148,9 @@ public final class ForgeNativeEventsCheck {
         check(ForgeClientEvents.panelKey(344,1)&&mc.screen==previewPage,"Panel shortcut overrode native building preview ownership");
         BuildingWorldPreview.active=false;
         release(events);
+        AppCast.selecting=true;
+        check(ForgeClientEvents.panelKey(344,1)&&mc.screen==previewPage,"Panel shortcut overrode projector selection");
+        AppCast.selecting=false;
         release(events);
         ParkourWaypointEditor.capturing=true;
         check(ForgeClientEvents.panelKey(344,1)&&mc.screen==previewPage,"Panel shortcut overrode waypoint key capture");

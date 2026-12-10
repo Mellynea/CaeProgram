@@ -26,6 +26,8 @@ public final class AppCastSlotSettingsCheck {
         explicit.addProperty("uploadBudget", 128);
         explicit.addProperty("resolution", 1920);
         explicit.addProperty("pixelLimit", 8);
+        explicit.addProperty("ghost", true);
+        explicit.addProperty("filmQuality", "film_classic");
         JsonObject invalid = JsonParser.parseString("""
                 {"nativeFrameRate":"invalid","nativeResolution":{},"fps":"invalid",
                  "uploadBudget":null,"anchor":"invalid-mode","border":[]}
@@ -34,7 +36,6 @@ public final class AppCastSlotSettingsCheck {
         for (JsonObject values : List.of(first, new JsonObject(), explicit, invalid)) {
             // A slot must never be allowed to replace global settings.
             alternatives(cast, true).asMap().forEach(values::add);
-            values.addProperty("retiredOption", true);
             JsonObject slot = new JsonObject();
             slot.addProperty("title", "screen-" + slots.size());
             slot.addProperty("process", "process-" + slots.size());
@@ -58,7 +59,7 @@ public final class AppCastSlotSettingsCheck {
 
         cast.selectScreen(2);
         for (var entry : explicit.entrySet()) {
-            if (defaults.containsKey(entry.getKey())) require(setting(cast, entry.getKey()).save().equals(entry.getValue()),
+            if (!GLOBAL.contains(entry.getKey())) require(setting(cast, entry.getKey()).save().equals(entry.getValue()),
                     "Explicit second-screen setting was lost: " + entry.getKey());
         }
         JsonObject saved = JsonParser.parseString(text(cast, "screens").get()).getAsJsonArray()
@@ -66,7 +67,6 @@ public final class AppCastSlotSettingsCheck {
         require(saved.get("nativeFrameRate").getAsBoolean() && saved.get("nativeResolution").getAsBoolean(),
                 "Inherited limits were written back into a legacy screen");
         require(saved.get("uploadBudget").getAsInt() == 32, "Legacy screen saved the previous upload budget");
-        require(!saved.has("retiredOption"), "Unknown retired controls were retained in screen settings");
 
         cast.selectScreen(3);
         for (String id : List.of("nativeFrameRate", "nativeResolution", "fps", "uploadBudget", "anchor", "border")) {

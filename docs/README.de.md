@@ -1,8 +1,14 @@
 # CaeDuex
 
+Neueste Version: [v1.4](https://github.com/Mellynea/CaeProgram/releases/tag/v1.4) ([Versionshinweise](releases/caeduex-v1.4.md)).
+
 <p align="center"><a href="../README.md">English</a> | <a href="README.zh-CN.md">中文简体</a> | <a href="README.zh-TW.md">中文繁體</a> | <a href="README.ja.md">日本語</a> | <a href="README.ko.md">한국어</a> | <a href="README.es.md">Español</a> | <a href="README.fr.md">Français</a> | <strong>Deutsch</strong></p>
 
-## Kreativfunktionen in v1.2
+## Neu in v1.4
+
+Fügt 3D-Rückprojektion mit additiven volumetrischen Projektorlichtstrahlen hinzu, die hellen Bereichen und Farben auf der Leinwand direkt folgen. Schwebende Liedtexte erhalten **Zufälliger Sichtbereich (8 Blöcke)** für stets sichtbare, unverdeckte Positionierung. Der KI-Architekt plant nun frei für beliebige Motive, und alle Native-Speicher-Korrekturen aus `v1.3fix` sind enthalten.
+
+## Kreativfunktionen
 
 Die Gebäudevorschau zeigt echte 3D-Blöcke mit Namen und Mengen, maximale Abmessungen, einzelne horizontale Ebenen und einen Rundgang mit freiem Flug in der Ich-Perspektive. Der KI-Architekt erstellt und überarbeitet Gebäude mit deinem eigenen API-Schlüssel anhand von Text und Referenzbildern. Der Partikeldesigner erzeugt native Partikel und Bewegungspfade mit Vorschau und eigenem CPS1-Konfigurationscode. Alle KI-Arbeitsbereiche unterstützen Bilder. Sie werden nur an den ausgewählten Endpunkt gesendet; Zugangsdaten und Bilder gehören nicht zu geteilten Konfigurationen. AI Control ist auch auf Servern im Rahmen der Rechte des aktuellen Spielers nutzbar.
 
@@ -24,9 +30,9 @@ Dazu kommen Musik und schwebende Liedtexte, Liquid-Glass-Bedienfeld, frei belegb
 
 ## Installation und Entwicklung
 
-Installiere Fabric Loader und lade die JAR für deine genaue Minecraft-Version unter [Releases](https://github.com/Mellivyne/CaeDuex/releases) herunter. Lege sie in `mods` und installiere nur eine Mod-Version gleichzeitig. **Right Shift** öffnet das Bedienfeld; die Taste lässt sich ändern.
+Installiere Fabric, Forge oder NeoForge und lade die passende `caeduex-v1.4-<loader>-mc<version>.jar` unter [Releases](https://github.com/Mellynea/CaeProgram/releases) herunter. Lege sie in `mods` und installiere nur eine Mod-Version gleichzeitig. **Right Shift** öffnet das Bedienfeld; die Taste lässt sich ändern.
 
-1.21.4, 1.21.10 und 1.21.11 benötigen Java 21 oder neuer; 26.1, 26.1.1, 26.1.2 und 26.2 benötigen Java 25 oder neuer. Beim ersten Start gilt die Systemsprache, ersatzweise Englisch. Einstellungen: `config/cheatprogram-open/`.
+1.20.1, 1.20.4, 1.21.1, 1.21.4, 1.21.10 und 1.21.11 benötigen Java 21 oder neuer; 26.1, 26.1.1, 26.1.2, 26.2 und 26.3 benötigen Java 25 oder neuer. Beim ersten Start gilt die Systemsprache, ersatzweise Englisch. Einstellungen: `config/cheatprogram-open/`.
 
 Kompatibilität, Leistung, Bedienung und kreative Werkzeuge werden weiter verbessert. Die genannten Versionen wurden gebaut; Oberfläche und Vorschauen für Bauwerke und Partikel in 1.21.4 wurden auch im Spiel geprüft. Rückmeldungen zu anderen Versionen sind willkommen.
 

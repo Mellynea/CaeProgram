@@ -1,26 +1,24 @@
 {
-  "setting.appcast.ambientLight": [
-    "投屏环境光",
-    "Projection ambient lighting"
-  ],
-  "setting.appcast.ambientStrength": [
-    "环境光强度",
-    "Light intensity"
-  ],
-  "setting.appcast.ambientRange": [
-    "环境光范围",
-    "Light range"
-  ],
-  "ui.appcast.ambientHint": [
-    "采样投屏画面的颜色和亮度，为附近的墙面、地面和方块打光。",
-    "Light nearby walls, floors and blocks with colors sampled from the screen."
-  ],
-  "ui.appcast.stageScreen": [
-    "舞台主屏",
-    "Main stage screen"
-  ],
-  "ui.building.projectionReady": [
-    "主屏已对齐，请在投屏中选择播放源",
-    "Main screen aligned. Select a source in App Casting."
-  ]
+  "setting.appcast.ambientLight": ["投屏环境光", "Projection ambient lighting"],
+  "setting.appcast.ambientStrength": ["环境光强度", "Light intensity"],
+  "setting.appcast.ambientRange": ["环境光范围", "Light range"],
+  "ui.appcast.ambientHint": ["采样投屏画面的颜色和亮度，为附近的墙面、地面和方块打光。", "Light nearby walls, floors and blocks with colors sampled from the screen."],
+  "setting.appcast.filmQuality": ["投影画质", "Projection quality"],
+  "mode.film_enhanced": ["增强", "Enhanced"],
+  "mode.film_native": ["原生", "Native"],
+  "mode.film_classic": ["经典", "Classic"],
+  "ui.appcast.film_enhanced.hint": ["保留玻璃底色与透明感，增强倾斜画面的细节清晰度。", "Preserve the glass tint and transparency while improving detail on the tilted picture."],
+  "ui.appcast.film_native.hint": ["按原始采样显示源画面，保留投屏的透明度设置。", "Display the source with its original sampling and the selected projection opacity."],
+  "ui.appcast.film_classic.hint": ["使用经典透明膜的底色、亮度衰减与画面混合效果。", "Use the classic transparent film tint, light falloff and image blending."],
+  "setting.appcast.ghost": ["45° 透明膜投影", "45° transparent film projection"],
+  "setting.appcast.hideProjector": ["隐藏投影仪", "Hide projector"],
+  "setting.appcast.ghostSuppressBlack": ["淡化黑色背景", "Fade black background"],
+  "ui.appcast.ghostHint": ["投影仪从背面把画面直接打在倾斜 45° 的透明膜上。把投影仪放到膜的背面并留出无遮挡的光路。", "The projector sends the picture directly onto a 45° transparent film from the rear. Place it behind the film with a clear path."],
+  "ui.appcast.projectorSelect": ["标记投影仪位置", "Mark projector position"],
+  "ui.appcast.projectorAutomatic": ["使用自动位置", "Use automatic position"],
+  "ui.appcast.projectorSelectHint": ["准心选中方框 · F 确认 · Esc 取消", "Aim at the block outline · F confirm · Esc cancel"],
+  "ui.appcast.projectorWrongSide": ["把投影仪放在膜的背面，并留出距离", "Aim behind the film with some clearance"],
+  "ui.appcast.stageScreen": ["舞台主屏", "Main stage screen"],
+  "ui.building.projectionReady": ["主屏已对齐，请在投屏中选择播放源", "Main screen aligned. Select a source in App Casting."],
+  "ui.appcast.projectorBlocked": ["投影光路被方块挡住，请重新选点", "A block obstructs the projection path. Choose another position."]
 }

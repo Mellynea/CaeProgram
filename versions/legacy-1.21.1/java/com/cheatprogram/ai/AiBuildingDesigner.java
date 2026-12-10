@@ -22,12 +22,7 @@ public final class AiBuildingDesigner {
     public record Design(Blueprint building,JsonObject plan) { }
     public static String minecraftVersion(){return FabricLoader.getInstance().getModContainer("minecraft").orElseThrow().getMetadata().getVersion().getFriendlyString();}
     public static String promptSchema(){
-        return "Design a complete Minecraft "+minecraftVersion()+" building. Return ONLY a JSON object with this schema: "
-                +"{\"name\":\"Building name\",\"size\":[width,height,depth],\"palette\":[{\"Name\":\"minecraft:air\"},{\"Name\":\"minecraft:stone_bricks\",\"Properties\":{}}],\"fills\":[{\"from\":[x,y,z],\"to\":[x,y,z],\"block\":1}]}. "
-                +"Coordinates are inclusive nonnegative integers inside size; fills execute in order. Palette index zero MUST be minecraft:air. Use exact legal block IDs and state properties for this Minecraft version. "
-                +"Include foundations, coherent architecture, usable entrances, doors, stairs, room-specific interiors, furnishing, material transitions, lighting, landscaping and purposeful detail. "
-                +"No scripts, commands, executable code or private reasoning. Revisions must return the COMPLETE updated building, preserving unchanged work. There is no arbitrary dimension cap, but available memory still applies. "
-                +"Verify coordinates, palette references, structural continuity, access and circulation repeatedly. The game validates and imports this JSON itself; never invent a CPS1 code.";
+        return AiDesignPrompts.building("en",minecraftVersion(),null);
     }
     public CompletableFuture<Design> generate(String requirement,JsonObject previous,BooleanSupplier current){return generate(requirement,previous,List.of(),current);}
     public CompletableFuture<Design> generate(String requirement,JsonObject previous,List<AiImage> attachments,BooleanSupplier current){

@@ -67,6 +67,7 @@ public final class ForgeClientEvents {
         panelKeyDown=true;
         if(com.cheatprogram.gui.BuildingWorldPreview.key(key,action)
                 ||com.cheatprogram.gui.ClickGuiScreen.captureBindingInput(key,action)
+                ||com.cheatprogram.module.visual.AppCast.projectorSelectionKey(key,action)
                 ||com.cheatprogram.parkour.ParkourWaypointEditor.key(key,action)
                 ||com.cheatprogram.gui.PanelShortcut.handle(key,action))return true;
         if(mc.player==null||mc.getOverlay()!=null)return false;

@@ -138,6 +138,35 @@ public final class AppCaptureEngine {
         return projectionLightColors;
     }
 
+    private long projectorLightSampledAt, projectorLightFrame = -1;
+    private ProjectorLightSamples projectorLightSamples;
+
+    /** Bounded CPU sampling of the displayed surface, requested only for visible projector beams. */
+    public ProjectorLightSamples projectorLightSamples(long now) {
+        if (!textureReady || presentedSlot < 0 || presentedSlot >= surfaces.length) return null;
+        UploadSurface surface = surfaces[presentedSlot];
+        if (surface == null || surface.texture == null) return null;
+        if (projectorLightSamples != null && projectorLightFrame == displayedFrame && projectorLightSamples.settled()) {
+            return projectorLightSamples;
+        }
+        if (projectorLightSamples == null || now - projectorLightSampledAt >= 33_333_333L) {
+            NativeImage pixels = surface.texture.getPixels();
+            if (pixels == null) return null;
+            long address = ((com.cheatprogram.mixin.NativeImagePixelsAccessor)(Object)pixels).cheatprogram$pixels();
+            int width = pixels.getWidth(), height = pixels.getHeight();
+            if (address == 0L || width <= 0 || height <= 0) return null;
+            if (projectorLightSamples == null) projectorLightSamples = new ProjectorLightSamples();
+            projectorLightSamples.update(width, height, (x, y) -> {
+                int bgra = org.lwjgl.system.MemoryUtil.memGetInt(address + 4L * ((long)y * width + x));
+                if (java.nio.ByteOrder.nativeOrder() == java.nio.ByteOrder.BIG_ENDIAN) bgra = Integer.reverseBytes(bgra);
+                return bgra & 0xffffff;
+            });
+            projectorLightSampledAt = now;
+            projectorLightFrame = displayedFrame;
+        }
+        return projectorLightSamples;
+    }
+
     public AppCaptureEngine(){synchronized(LIVE){LIVE.add(new java.lang.ref.WeakReference<>(this));}}
     public static void frameBoundary(){synchronized(LIVE){for(var iterator=LIVE.iterator();iterator.hasNext();){var engine=iterator.next().get();if(engine==null)iterator.remove();else {engine.uploadQueue.boundary();}}}}
 
@@ -623,7 +652,7 @@ private Texture uploadImage(){
     public synchronized void stop(){Session old=session;session=null;if(old!=null)old.cancel();Frame frame=pending.getAndSet(null);if(frame!=null)frame.pixels.close();releaseTexture();status="ui.appcast.idle";inputStatus="ui.appcast.inputIdle";}
 
     private void releaseTexture(){
-        projectionLightColors=null;
+        projectionLightColors=null;projectorLightSamples=null;projectorLightSampledAt=0;projectorLightFrame=-1;
         uploading=null;uploadedRows=0;textureReady=false;uploadingSlot=presentedSlot=-1;displayedCaptureMillis=0;uploadQueue.clear();
         for(int i=0;i<surfaces.length;i++){UploadSurface surface=surfaces[i];if(surface==null)continue;if(surface.image!=null)MC.getTextureManager().release(surface.image.id());else if(surface.texture!=null)surface.texture.close();surfaces[i]=null;}
         texture=null;image=null;

@@ -1,9 +1,12 @@
 {
+  "mode.lyrics_random": "ランダムな可視範囲（8ブロック以内）",
   "ui.appcast.stageScreen": "ステージのメインスクリーン",
   "setting.appcast.ambientLight": "投影アンビエントライト",
   "setting.appcast.ambientStrength": "環境光の強さ",
   "setting.appcast.ambientRange": "環境光の範囲",
   "ui.appcast.ambientHint": "投影画面の色と明るさに合わせて、近くの壁や床、ブロックを照らします。",
+  "setting.appcast.ghost": "45° 透明フィルム投影",
+  "setting.appcast.ghostSuppressBlack": "黒い背景を薄くする",
   "ui.building.ai.handoff": "引き継ぎプロンプトをコピー",
   "ui.building.ai.handoffCopied": "MCP 対応の Codex、Claude Code、OpenCode で作業を続けられます。",
   "setting.autoparkour.pathBold": "太いリボン",
@@ -2400,5 +2403,9 @@
   "ui.building.tutorialSiteMark": "ワールドに戻り、F8 で建築の原点を指定してください",
   "ui.building.tutorialSiteNearby": "F8 のマーカーに近づいてから開始してください",
   "ui.building.tutorialSiteBounds": "建築がこのディメンションの範囲を超えています",
-  "ui.building.tutorialSitePreview": "実演のブロックは終了時に消えます"
+  "ui.building.tutorialSitePreview": "実演のブロックは終了時に消えます",
+  "ui.building.workshop.role.subjectStructure": "全体の形状、比率、整合性と題材に必要な機能",
+  "ui.building.workshop.role.subjectDetail": "題材に合う細部、素材、構図と参考画像への忠実度",
+  "ui.building.workshop.role.subjectRegion": "設計方針に沿って領域の形状、素材、細部を調整",
+  "ui.building.workshop.report.baseValidated": "基本形状を確認しました。"
 }

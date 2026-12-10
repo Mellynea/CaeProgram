@@ -1,9 +1,12 @@
 {
+  "mode.lyrics_random": "무작위 가시 영역 (8블록 이내)",
   "ui.appcast.stageScreen": "무대 메인 화면",
   "setting.appcast.ambientLight": "화면 투사 환경광",
   "setting.appcast.ambientStrength": "환경광 세기",
   "setting.appcast.ambientRange": "환경광 범위",
   "ui.appcast.ambientHint": "투사 화면의 색과 밝기에 맞춰 주변 벽, 바닥, 블록을 비춥니다.",
+  "setting.appcast.ghost": "45° 투명 필름 투사",
+  "setting.appcast.ghostSuppressBlack": "검은 배경 흐리게",
   "ui.building.ai.handoff": "이어서 작업할 프롬프트 복사",
   "ui.building.ai.handoffCopied": "MCP를 지원하는 Codex, Claude Code 또는 OpenCode에서 작업을 이어서 진행할 수 있습니다.",
   "setting.autoparkour.pathBold": "굵은 리본",
@@ -2400,5 +2403,9 @@
   "ui.building.tutorialSiteMark": "월드로 돌아가 F8로 건축 기준점을 지정하세요",
   "ui.building.tutorialSiteNearby": "F8 표시에 가까이 이동한 뒤 시작하세요",
   "ui.building.tutorialSiteBounds": "건축물이 현재 차원의 범위를 벗어납니다",
-  "ui.building.tutorialSitePreview": "시범 블록은 나갈 때 사라집니다"
+  "ui.building.tutorialSitePreview": "시범 블록은 나갈 때 사라집니다",
+  "ui.building.workshop.role.subjectStructure": "전체 형태, 비율, 일관성과 주제에 필요한 기능",
+  "ui.building.workshop.role.subjectDetail": "주제에 맞는 세부, 재료, 구도와 참고 이미지 충실도",
+  "ui.building.workshop.role.subjectRegion": "설계 방침에 따라 영역의 형태, 재료와 세부를 다듬기",
+  "ui.building.workshop.report.baseValidated": "기본 형상을 검증했습니다."
 }

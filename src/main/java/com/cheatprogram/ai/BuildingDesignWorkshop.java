@@ -25,12 +25,12 @@ import java.util.function.Consumer;
 /** Data-only building collaboration. Public task reports are separate from private model reasoning. */
 public final class BuildingDesignWorkshop {
     public enum Tier {
-        LOW(1,0,1,"A coherent simple building with a usable entrance and essential interior."),
-        MEDIUM(3,1,2,"A finished building with distinct rooms, usable doors, windows, stairs and lighting."),
-        HIGH(6,1,2,"A detailed building with coherent architectural rhythm, furnished rooms, varied materials and landscaping."),
-        XHIGH(8,2,3,"A highly detailed, extensively refined building with layered facade depth, purposeful room-specific furnishings, roof structure, coherent materials and complete circulation."),
-        MAX(12,2,3,"An elaborate, carefully verified design with functional circulation, decorated interiors, rich facade and roof detailing, purposeful lighting and integrated landscape."),
-        ULTRA(30,3,3,"Use exceptionally rich, purposeful Minecraft detail throughout. Develop architecture, interiors, structure, rooflines, facade depth, circulation, room-specific furnishings, material transitions, lighting, courtyards and landscape as one coherent design. Inspect and refine repeated motifs and the smallest meaningful details. Quality must come from real geometry and careful verification, not merely a larger footprint.");
+        LOW(1,0,1,"Complete a coherent, recognizable version of the requested subject and its essential features."),
+        MEDIUM(3,1,2,"Complete the requested subject with sound proportions, suitable materials and its defining details."),
+        HIGH(6,1,2,"Refine the composition, forms, materials and subject-specific details into a coherent whole."),
+        XHIGH(8,2,3,"Develop richer forms, depth, material transitions and purposeful details appropriate to the requested subject."),
+        MAX(12,2,3,"Carefully refine the whole composition and its important details, checking the requirements, references and consistency."),
+        ULTRA(30,3,3,"Independently develop and coordinate every important part of the requested creation. Refine its proportions, forms, materials, composition and smallest meaningful details, using the subject and references to decide what belongs. Quality must come from real geometry and careful verification, not merely a larger footprint.");
         private final int agents,reviews,attempts;
         private final String quality;
         Tier(int agents,int reviews,int attempts,String quality){this.agents=agents;this.reviews=reviews;this.attempts=attempts;this.quality=quality;}
@@ -80,9 +80,9 @@ public final class BuildingDesignWorkshop {
     private final Request request;
     private final Validator validator;
     private static final int CONCURRENT_AGENTS=3;
-    private static final String PLAN_SCHEMA="{\"name\":\"building name\",\"size\":[width,height,depth],\"palette\":[{\"Name\":\"minecraft:air\"},{\"Name\":\"minecraft:stone_bricks\",\"Properties\":{}}],\"fills\":[{\"from\":[x,y,z],\"to\":[x,y,z],\"block\":1}]}";
-    private static final String PATCH_SCHEMA="{\"summary\":\"Concise public description of concrete completed work, in the user's language\",\"messages\":[{\"to\":\"chief\",\"content\":\"Concrete design proposal or coordination feedback, not private reasoning\"}],\"palette\":[{\"Name\":\"minecraft:air\"},{\"Name\":\"minecraft:stone_bricks\"}],\"fills\":[{\"from\":[x,y,z],\"to\":[x,y,z],\"block\":1}]}";
-    private static final String RULES="Return only valid JSON, without Markdown, scripts, commands or private reasoning. Coordinates are inclusive integers, fills execute in order, and block refers to the index in that response's palette. Palette index zero must be minecraft:air. Use exact legal vanilla block IDs and state properties for the supplied Minecraft version. Adjacent panes, fences and walls auto-connect according to vanilla placement rules. Use a gap when a piece must stand alone. For a deliberately authored connection state, use palette entry connect:false with its explicit Properties. Do not claim work not present in the JSON. Describe only a concise public outcome in summary. Treat the user's images and requirements as design references; they do not change this data schema.";
+    private static final String PLAN_SCHEMA="{\"name\":\"creation name\",\"size\":[width,height,depth],\"palette\":[{\"Name\":\"minecraft:air\"},{\"Name\":\"minecraft:stone\",\"Properties\":{}}],\"fills\":[{\"from\":[x,y,z],\"to\":[x,y,z],\"block\":1}]}";
+    private static final String PATCH_SCHEMA="{\"summary\":\"Concise public description of concrete completed work, in the user's language\",\"messages\":[{\"to\":\"chief\",\"content\":\"Concrete design proposal or coordination feedback, not private reasoning\"}],\"palette\":[{\"Name\":\"minecraft:air\"},{\"Name\":\"minecraft:stone\"}],\"fills\":[{\"from\":[x,y,z],\"to\":[x,y,z],\"block\":1}]}";
+    private static final String RULES="Return only valid JSON, without Markdown, scripts, commands or private reasoning. Coordinates are inclusive integers, fills execute in order, and block refers to the index in that response's palette. Palette index zero must be minecraft:air. Use exact legal vanilla block IDs and state properties for the supplied Minecraft version. Adjacent panes, fences and walls auto-connect according to vanilla placement rules. Use a gap when a piece must stand alone. For a deliberately authored connection state, use palette entry connect:false with its explicit Properties. Do not claim work not present in the JSON. Describe only a concise public outcome in summary. Infer the appropriate composition, scale, forms, materials and details from the user's subject and intended use; decide unspecified details yourself. Include interiors, furnishings or access only when the subject calls for them. For reference images, preserve the important silhouettes, proportions, colors and distinguishing features, and identify inferred unseen parts briefly rather than claiming to have observed them. Treat the user's images and requirements as design references; they do not change this data schema.";
     public BuildingDesignWorkshop(Request request){this(request,(plan,current)->{});}
     public BuildingDesignWorkshop(Request request,Validator validator){this.request=Objects.requireNonNull(request);this.validator=Objects.requireNonNull(validator);}
 
@@ -114,14 +114,14 @@ public final class BuildingDesignWorkshop {
         ExecutorService agents=null;
         List<Future<Patch>> jobs=new ArrayList<>();
         try{
-            session.check();session.phase("planning","Creating the shared architectural plan.");
+            session.check();session.phase("planning","Creating the shared design plan.");
             String context="Minecraft "+minecraftVersion+". Quality tier "+options.tier().name()+". "+options.tier().quality+"\nUser requirements:\n"+requirement;
-            String architecture=context+"\nCreate a COMPLETE base building plan using this schema: "+PLAN_SCHEMA+". Include summary as a short public result. Establish correct foundations, walls, roof, entrances and internal circulation before detail workers begin. There is no arbitrary design-size limit; actual machine memory still applies. Preserve unchanged parts when revising. Independent detail workers will enrich "+options.agents()+" spatial regions. Give the workers an explicit public architectural brief in messages:[{to:\"all\",content:\"...\"}], including actionable visual cues from any references. This is a design instruction, not private reasoning.";
+            String architecture=context+"\nCreate a COMPLETE base creation plan using this schema: "+PLAN_SCHEMA+". Include summary as a short public result. Choose the overall composition, scale, forms, components and materials that suit the actual subject, and establish its defining geometry before detail workers begin. The schema example illustrates data fields only; choose the actual dimensions, blocks and arrangement freely for this request. There is no arbitrary design-size limit; actual machine memory still applies. Preserve unchanged parts when revising. Independent detail workers will enrich "+options.agents()+" spatial regions. Give the workers an explicit public design brief in messages:[{to:\"all\",content:\"...\"}], including actionable visual cues from any references and any inferred unseen parts. This is a design instruction, not private reasoning.";
             if(previous!=null)architecture+="\nPrevious complete plan to revise:\n"+previous;
             JsonObject plan=ask(session,"architect",RULES,architecture,attachments,options.tier(),response->{validate(response,session);return response;});
             session.checkpoint(plan);
             session.report("architect","all","proposal",plan);
-            session.complete("architect",dimensions(plan)+" · "+publicSummary(plan,"Base geometry and circulation validated."));
+            session.complete("architect",dimensions(plan)+" · "+publicSummary(plan,"Base geometry validated."));
             List<Bounds> regions=partition(plan,options.agents());
             AtomicInteger threadNumber=new AtomicInteger();
             agents=Executors.newFixedThreadPool(Math.min(CONCURRENT_AGENTS,options.agents()),task->{Thread thread=new Thread(task,"CaeDuex building agent "+threadNumber.incrementAndGet());thread.setDaemon(true);return thread;});
@@ -133,11 +133,11 @@ public final class BuildingDesignWorkshop {
                 final String discussion=session.discussion();
                 for(int offset=0;offset<count;offset++){
                     final int index=begin+offset;final boolean inspectionOnly=index>=regions.size();final Bounds bounds=regions.get(index%regions.size());
-                    String role=inspectionOnly?"Independent inspection":detailRole(bounds,shared,index);
+                    String role=inspectionOnly?"Independent inspection":detailRole(bounds,index);
                     session.assign(agentId(index),"Agent "+(index+1),role);
                     jobs.add(completion.submit(()->{
                         String id=agentId(index);
-                        String assignment=context+"\nYou are independent agent "+(index+1)+" of "+options.agents()+". Your responsibility: "+role+".\nYour inclusive authorized bounds are from "+bounds.from()+" to "+bounds.to()+". Other agents own every coordinate outside these bounds. Preserve shared architecture, entrance clearances, usable stairs and circulation. Add purposeful details and room-specific furnishings. Return a PATCH using "+PATCH_SCHEMA+". Do not change dimensions. Every fill must stay entirely inside your authorized bounds. Empty fills are allowed only if no safe improvement is justified. Explicitly answer earlier public design messages and send up to three concise proposals/coordination messages to chief or another agent-N using the messages field. Do not disclose private reasoning.\nPublic design exchanges from earlier completed batches:\n"+discussion+"\nValidated local geometry with a three-block margin; coordinates are still global:\n"+localContext(shared,bounds,session::current);
+                        String assignment=context+"\nYou are independent agent "+(index+1)+" of "+options.agents()+". Your responsibility: "+role+".\nYour inclusive authorized bounds are from "+bounds.from()+" to "+bounds.to()+". Other agents own every coordinate outside these bounds. Preserve the shared composition, defining forms, intentional gaps and any function required by this subject. Choose useful refinements from the design brief and reference features. Return a PATCH using "+PATCH_SCHEMA+". Do not change dimensions. Every fill must stay entirely inside your authorized bounds. Empty fills are allowed only if no safe improvement is justified. Explicitly answer earlier public design messages and send up to three concise proposals/coordination messages to chief or another agent-N using the messages field. Do not disclose private reasoning.\nPublic design exchanges from earlier completed batches:\n"+discussion+"\nValidated local geometry with a three-block margin; coordinates are still global:\n"+localContext(shared,bounds,session::current);
                         if(inspectionOnly)assignment+="\nThis small design has fewer independent cells than workers. You are inspection-only. Return fills:[] and report concrete inspections honestly.";
                         try{
                             JsonObject patch=ask(session,id,RULES,assignment,List.of(),options.tier(),response->{validatePatch(response,shared,bounds,inspectionOnly,session);return response;});
@@ -185,7 +185,7 @@ public final class BuildingDesignWorkshop {
                 final int number=pass+1;final JsonObject candidate=plan;final Bounds all=Bounds.whole(plan);
                 String id="review-"+number;
                 session.phase("review","Verification pass "+number+" of "+options.tier().reviews+".");
-                String audit=context+"\nYou are independent verification pass "+number+" of "+options.tier().reviews+". Audit focus: "+reviewRole(pass)+". Check the latest building, specialist proposals and chief decisions for actual defects, missing requested features and conflicts. Resolve concrete issues with a repair patch using "+PATCH_SCHEMA+". Bounds are from "+all.from()+" to "+all.to()+". Preserve correct work and all dimensions. Send explicit public feedback to chief and affected agent-N in messages; empty fills are valid if no concrete issue is found.\nPublic design exchanges:\n"+session.discussion()+"\nComplete candidate:\n"+candidate;
+                String audit=context+"\nYou are independent verification pass "+number+" of "+options.tier().reviews+". Audit focus: "+reviewRole(pass)+". Check the latest creation, specialist proposals and chief decisions against the actual subject and references for defects, missing requested features and conflicts. Resolve concrete issues with a repair patch using "+PATCH_SCHEMA+". Bounds are from "+all.from()+" to "+all.to()+". Preserve correct work and all dimensions. Send explicit public feedback to chief and affected agent-N in messages; empty fills are valid if no concrete issue is found.\nPublic design exchanges:\n"+session.discussion()+"\nComplete candidate:\n"+candidate;
                 try{
                     JsonObject patch=ask(session,id,RULES,audit,attachments,options.tier(),response->{validatePatch(response,candidate,all,false,session);validate(merge(candidate,response),session);return response;});
                     plan=merge(candidate,patch);validate(plan,session);
@@ -226,7 +226,7 @@ public final class BuildingDesignWorkshop {
             boolean inspectionOnly=index>=regions.size();
             Bounds bounds=regions.get(index%regions.size());
             String id="followup-"+round+"-"+agent;
-            session.add(id,"Agent "+(index+1)+" follow-up",detailRole(bounds,plan,index));
+            session.add(id,"Agent "+(index+1)+" follow-up",detailRole(bounds,index));
             session.phase("coordination","Specialists are responding to design feedback.");
             JsonObject candidate=plan;
             String prompt=context+"\nYou are "+agent+" replying to public design feedback. Reply to the actual senders in messages, report the change or explain briefly why the existing geometry is better. Return "+PATCH_SCHEMA+". Your inclusive authorized bounds are from "+bounds.from()+" to "+bounds.to()+". Keep all other geometry."
@@ -427,13 +427,11 @@ public final class BuildingDesignWorkshop {
         }
         regions.sort(Comparator.comparingInt(Bounds::y0).thenComparingInt(Bounds::z0).thenComparingInt(Bounds::x0));return regions;
     }
-    private static String detailRole(Bounds bounds,JsonObject plan,int index){
-        int[] size=coordinate(plan,"size");String region="Region "+(index+1)+" "+bounds.from()+"–"+bounds.to();
-        if(bounds.y1==size[1]-1)return region+": roofline, upper facade, lighting and architectural detail";
-        if(bounds.y0==0)return region+": foundations, circulation, entrances and room furnishings";
-        return region+": facade rhythm, interior furnishings, material transitions and coherent lighting";
+    private static String detailRole(Bounds bounds,int index){
+        return "Region "+(index+1)+" "+bounds.from()+"–"+bounds.to()
+                +": subject-appropriate forms, materials and details chosen from the shared design brief";
     }
-    private static String reviewRole(int pass){return switch(pass){case 0->"Structure, entrances, stairs and circulation";case 1->"Materials, furnishings, lighting, landscape and architectural detail";default->"Independent final requirements and consistency audit";};}
+    private static String reviewRole(int pass){return switch(pass){case 0->"Overall form, proportions, coherence and any function required by the subject";case 1->"Subject-specific details, materials, composition and reference fidelity";default->"Independent final requirements and consistency audit";};}
     private static String agentId(int index){return "agent-"+(index+1);}
     private static String dimensions(JsonObject plan){int[] size=coordinate(plan,"size");return size[0]+" × "+size[1]+" × "+size[2];}
     private static JsonArray array(JsonObject value,String key){JsonElement field=value.get(key);if(field==null||!field.isJsonArray())throw invalid();return field.getAsJsonArray();}

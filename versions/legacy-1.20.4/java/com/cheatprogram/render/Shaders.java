@@ -23,6 +23,8 @@ import java.nio.charset.StandardCharsets;
 public final class Shaders {
 	public static final Program RRECT = new Program("rrect", DefaultVertexFormat.POSITION_TEX_COLOR);
 	public static final Program GLASS = new Program("glass", DefaultVertexFormat.POSITION_TEX_COLOR);
+	public static final Program PROJECTION_FILM = new Program("projection_film", DefaultVertexFormat.POSITION_TEX_COLOR);
+	public static final Program PROJECTION_FILM_NATIVE = new Program("projection_film_native", DefaultVertexFormat.POSITION_TEX_COLOR);
 	public static final Program LIQUID_TOGGLE = new Program("liquid_toggle", DefaultVertexFormat.POSITION_TEX_COLOR);
 	public static final Program BLUR_DOWN = new Program("blur_down", DefaultVertexFormat.POSITION);
 	public static final Program BLUR_UP = new Program("blur_up", DefaultVertexFormat.POSITION);
@@ -73,7 +75,7 @@ public final class Shaders {
                 try(input){
                     var json=JsonParser.parseString(new String(input.readAllBytes(),StandardCharsets.UTF_8)).getAsJsonObject();
                     for(String type:new String[]{"vertex","fragment"})if(json.has(type))json.addProperty(type,"cheatprogram_"+json.get(type).getAsString().replace("cheatprogram:core/",""));
-                    var attributes=new com.google.gson.JsonArray();for(String attribute:program.format.getElementAttributeNames())attributes.add(attribute);json.add("attributes",attributes);if(program.format==DefaultVertexFormat.POSITION_TEX_COLOR){var blend=new com.google.gson.JsonObject();blend.addProperty("func","add");blend.addProperty("srcrgb","srcalpha");blend.addProperty("dstrgb","1-srcalpha");blend.addProperty("srcalpha","one");blend.addProperty("dstalpha","1-srcalpha");json.add("blend",blend);}
+                    var attributes=new com.google.gson.JsonArray();for(String attribute:program.format.getElementAttributeNames())attributes.add(attribute);json.add("attributes",attributes);if(program.format==DefaultVertexFormat.POSITION_TEX_COLOR){var blend=new com.google.gson.JsonObject();blend.addProperty("func","add");blend.addProperty("srcrgb",(program==PROJECTION_FILM||program==PROJECTION_FILM_NATIVE)?"one":"srcalpha");blend.addProperty("dstrgb","1-srcalpha");blend.addProperty("srcalpha","one");blend.addProperty("dstalpha","1-srcalpha");json.add("blend",blend);}
                     return new java.io.ByteArrayInputStream(json.toString().getBytes(StandardCharsets.UTF_8));
                 }
             }));

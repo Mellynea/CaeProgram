@@ -1,16 +1,18 @@
 # CaeDuex
 
-Current corrective release: [v1.3fix](https://github.com/Mellynea/CaeProgram/releases/tag/v1.3fix). See the [release notes](docs/releases/v1.3fix.md) for fixes and validation.
+Latest release: [v1.4](https://github.com/Mellynea/CaeProgram/releases/tag/v1.4) — 3D rear-projection with content-responsive volumetric projector light, visible random-area floating lyrics (within 8 blocks), subject-driven AI building design, and all `v1.3fix` native-memory fixes. See the [v1.4 release notes](docs/releases/caeduex-v1.4.md).
 
 <p align="center"><strong>English</strong> | <a href="docs/README.zh-CN.md">中文简体</a> | <a href="docs/README.zh-TW.md">中文繁體</a> | <a href="docs/README.ja.md">日本語</a> | <a href="docs/README.ko.md">한국어</a> | <a href="docs/README.es.md">Español</a> | <a href="docs/README.fr.md">Français</a> | <a href="docs/README.de.md">Deutsch</a></p>
 
-A customizable Minecraft client with separate Fabric, Forge, and NeoForge builds that brings application screens, spatial sound, particle scenes, and creative tools into your world. Build a space that feels like your own, then share your creations through configuration codes.
+A customizable Minecraft client with separate Fabric, Forge, and NeoForge builds that brings 2D/3D application projection, spatial sound, particle scenes, floating lyrics, and creative tools into your world. Build a space that feels like your own, then share your creations through configuration codes.
 
 ## Highlights
 
-### In-world screen projection
+### In-world 2D & 3D screen projection
 
-Place application windows or your desktop on adjustable screens inside Minecraft. Use multiple screens, change their position, size, rotation, and brightness, and choose between world placement and screen-following layouts. Native-resolution and native-frame-rate capture options are available, alongside configurable mouse and keyboard interaction. Each screen can also curve horizontally or vertically, with an adjustable inward or outward angle and smoothness. Mouse picking follows the curved surface.
+Place application windows or your desktop on adjustable screens inside Minecraft. Use multiple screens, change their position, size, rotation, and brightness, and choose between world placement and screen-following layouts. Native-resolution and native-frame-rate capture options are available, alongside configurable mouse and keyboard interaction. Ordinary screens can also curve horizontally or vertically, with an adjustable inward or outward angle and smoothness while mouse picking follows the curved surface.
+
+In **3D projection mode** (`ghost`), content is projected onto a 45° rear-projection film with **Enhanced**, **Native**, and **Classic** film modes, optional black suppression, automatic or custom projector positioning, optical-path obstruction checks, and rear-view mirroring. When projector display is enabled (turning off **Hide projector**), additive volumetric light shafts extend from the projector lens to bright glowing regions on the film and move in sync with screen highlights and colors, using bounded 30 Hz CPU sampling with no GPU readback and depth testing against walls.
 
 Screen capture and application input use Windows native helpers. Compatibility can vary between applications and capture methods.
 
@@ -35,7 +37,7 @@ Import and preview buildings at their original proportions. The material list sh
 
 Enter a building in a separate first-person preview, move with WASD, fly up with Space and down with Shift, and look around with the mouse. The preview camera is independent of your player in the live world.
 
-The AI architect connects directly to your chosen model provider using your own API key. Describe a building, attach reference images, inspect the generated blocks, and keep requesting revisions before saving or importing. Generated buildings use the same materials, layer analysis and visit controls. There is no fixed design-size preference; available memory, the Minecraft world and provider limits still apply.
+The AI architect connects directly to your chosen model provider using your own API key. Describe any subject you want to build (houses, ships, forests, sculptures, pixel/image recreations, and more), attach reference images, inspect the generated blocks, and keep requesting revisions before saving or importing. Generated buildings use the same materials, layer analysis and visit controls. There is no fixed design-size preference; available memory, the Minecraft world and provider limits still apply.
 
 ### Configuration codes
 
@@ -45,7 +47,7 @@ Codes can preserve details such as placement, scale, rotation, and animation set
 
 ### Music and floating lyrics
 
-Browse music libraries with animated album layouts, search for songs, and display floating lyrics in the world. Choose from six layouts: coverflow, a ring, an album wall, an album floor, a floating constellation, and a music planet. Artwork preloads around the visible area while background disk caching progresses through the library. Customize lyric placement, appearance, transitions, translation display, and player-following behavior. Platform features and playback quality depend on the connected service and your account access.
+Browse music libraries with animated album layouts, search for songs, and display floating lyrics in the world. Choose from six layouts: coverflow, a ring, an album wall, an album floor, a floating constellation, and a music planet. Artwork preloads around the visible area while background disk caching progresses through the library. Customize lyric placement (including **Random visible area (8 blocks)**, which keeps the full lyric bounds within 8 blocks, inside the player's field of view, and unobstructed), appearance, transitions, translation display, and player-following behavior. Platform features and playback quality depend on the connected service and your account access.
 
 Floating lyrics can also be shared through an invitation as native text and 3D scene data, with local rendering on the receiving client.
 
@@ -66,11 +68,11 @@ Connect a compatible model endpoint to direct bounded actions in your single-pla
 ## Getting started
 
 1. Install Fabric, Forge, or NeoForge for your exact Minecraft version.
-2. Choose a release or locally built JAR matching both the game version and loader, and place it in that game instance's `mods` folder. Published builds are available from [Releases](https://github.com/Mellivyne/CaeDuex/releases).
+2. Choose a release or locally built JAR matching both the game version and loader, and place it in that game instance's `mods` folder. Published builds are available from [Releases](https://github.com/Mellynea/CaeProgram/releases).
 3. Launch Minecraft and press **Right Shift** to open the control panel. You can assign another key in settings.
 4. Enable the features you want, adjust their settings, and save a profile.
 
-Project version: **v1.3fix**. Local builds use the filename `caeduex-v1.3fix-<loader>-mc<Minecraft version>.jar`. Install one matching build at a time. See the [v1.3fix release notes](docs/releases/v1.3fix.md) for fixes and upgrading.
+Project version: **v1.4**. Local builds use the filename `caeduex-v1.4-<loader>-mc<Minecraft version>.jar`. Install one matching build at a time. See the [v1.4 release notes](docs/releases/caeduex-v1.4.md) for release details and upgrading.
 
 | Loader | Minecraft with Java 21 or newer | Minecraft with Java 25 or newer |
 | --- | --- | --- |

@@ -1,8 +1,14 @@
 # CaeDuex
 
+Última versión: [v1.4](https://github.com/Mellynea/CaeProgram/releases/tag/v1.4) ([notas de lanzamiento](releases/caeduex-v1.4.md)).
+
 <p align="center"><a href="../README.md">English</a> | <a href="README.zh-CN.md">中文简体</a> | <a href="README.zh-TW.md">中文繁體</a> | <a href="README.ja.md">日本語</a> | <a href="README.ko.md">한국어</a> | <strong>Español</strong> | <a href="README.fr.md">Français</a> | <a href="README.de.md">Deutsch</a></p>
 
-## Creación en v1.2
+## Novedades en v1.4
+
+Añade proyección 3D con película de retroproyección y haces volumétricos aditivos que siguen en tiempo real las zonas luminosas y los colores de la pantalla. Las letras flotantes incorporan **Área visible aleatoria (8 bloques)** para mantenerse siempre visibles y sin obstrucciones. También renueva las indicaciones del arquitecto de IA para cualquier temática e incluye todas las correcciones de memoria nativa de `v1.3fix`.
+
+## Funciones creativas
 
 La vista de edificios añade bloques 3D reales con nombres y cantidades, dimensiones máximas, análisis por plantas y una visita en primera persona con vuelo. El arquitecto de IA utiliza tu propia clave API para generar y revisar edificios con texto e imágenes. El diseñador de partículas crea composiciones nativas y trayectorias, con vista previa y un código CPS1 independiente. Todos los espacios de IA admiten imágenes, que se envían únicamente al endpoint elegido. Las credenciales y las imágenes quedan fuera de las configuraciones compartidas. AI Control también funciona en servidores con los permisos del jugador actual.
 
@@ -24,9 +30,9 @@ También incluye música y letras flotantes, panel de cristal líquido, teclas y
 
 ## Instalación y desarrollo
 
-Instala Fabric Loader y descarga el JAR de tu versión exacta desde [Releases](https://github.com/Mellivyne/CaeDuex/releases). Colócalo en `mods` e instala una sola versión del mod. **Right Shift** abre el panel y se puede reasignar.
+Instala Fabric, Forge o NeoForge y descarga el `caeduex-v1.4-<loader>-mc<version>.jar` exacto desde [Releases](https://github.com/Mellynea/CaeProgram/releases). Colócalo en `mods` e instala una sola versión del mod. **Right Shift** abre el panel y se puede reasignar.
 
-1.21.4, 1.21.10 y 1.21.11 requieren Java 21 o posterior; 26.1, 26.1.1, 26.1.2 y 26.2 requieren Java 25 o posterior. El primer inicio utiliza el idioma del sistema, con inglés como alternativa. Los ajustes están en `config/cheatprogram-open/`.
+1.20.1, 1.20.4, 1.21.1, 1.21.4, 1.21.10 y 1.21.11 requieren Java 21 o posterior; 26.1, 26.1.1, 26.1.2, 26.2 y 26.3 requieren Java 25 o posterior. El primer inicio utiliza el idioma del sistema, con inglés como alternativa. Los ajustes están en `config/cheatprogram-open/`.
 
 El proyecto seguirá mejorando compatibilidad, rendimiento, interacción y creatividad. Las versiones indicadas compilan; la interfaz y las vistas previas de construcciones y partículas de 1.21.4 también se comprobaron en el juego. Agradecemos pruebas y comentarios sobre otras versiones.
 

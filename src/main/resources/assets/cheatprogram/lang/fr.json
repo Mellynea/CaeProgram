@@ -1,9 +1,12 @@
 {
+  "mode.lyrics_random": "Zone visible aléatoire (8 blocs)",
   "ui.appcast.stageScreen": "Écran principal de la scène",
   "setting.appcast.ambientLight": "Éclairage d’ambiance de la projection",
   "setting.appcast.ambientStrength": "Intensité lumineuse",
   "setting.appcast.ambientRange": "Portée de la lumière",
   "ui.appcast.ambientHint": "Les couleurs et la luminosité de la projection éclairent les murs, les sols et les blocs proches.",
+  "setting.appcast.ghost": "Projection sur film transparent à 45°",
+  "setting.appcast.ghostSuppressBlack": "Atténuer le fond noir",
   "ui.building.ai.handoff": "Copier les instructions de reprise",
   "ui.building.ai.handoffCopied": "Reprends dans Codex, Claude Code ou OpenCode avec MCP.",
   "setting.autoparkour.pathBold": "Ruban épais",
@@ -2342,5 +2345,9 @@
   "ui.building.tutorialSiteMark": "Retournez dans le monde et marquez l’origine avec F8",
   "ui.building.tutorialSiteNearby": "Rapprochez-vous du repère F8 avant de commencer",
   "ui.building.tutorialSiteBounds": "Le bâtiment dépasse les limites de cette dimension",
-  "ui.building.tutorialSitePreview": "Les blocs de démonstration disparaissent en quittant"
+  "ui.building.tutorialSitePreview": "Les blocs de démonstration disparaissent en quittant",
+  "ui.building.workshop.role.subjectStructure": "Forme générale, proportions, cohérence et fonction du sujet",
+  "ui.building.workshop.role.subjectDetail": "Détails du sujet, matériaux, composition et fidélité aux références",
+  "ui.building.workshop.role.subjectRegion": "Affiner formes, matériaux et détails de la région selon le projet",
+  "ui.building.workshop.report.baseValidated": "Géométrie de base vérifiée."
 }

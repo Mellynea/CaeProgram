@@ -1,9 +1,12 @@
 {
+  "mode.lyrics_random": "Área visible aleatoria (8 bloques)",
   "ui.appcast.stageScreen": "Pantalla principal del escenario",
   "setting.appcast.ambientLight": "Iluminación ambiental de la proyección",
   "setting.appcast.ambientStrength": "Intensidad de la luz",
   "setting.appcast.ambientRange": "Alcance de la luz",
   "ui.appcast.ambientHint": "Los colores y el brillo de la proyección iluminan las paredes, el suelo y los bloques cercanos.",
+  "setting.appcast.ghost": "Proyección sobre película transparente a 45°",
+  "setting.appcast.ghostSuppressBlack": "Atenuar el fondo negro",
   "ui.building.ai.handoff": "Copiar instrucciones para continuar",
   "ui.building.ai.handoffCopied": "Continúa en Codex, Claude Code u OpenCode con MCP.",
   "setting.autoparkour.pathBold": "Cinta gruesa",
@@ -2342,5 +2345,9 @@
   "ui.building.tutorialSiteMark": "Vuelve al mundo y pulsa F8 para marcar el origen",
   "ui.building.tutorialSiteNearby": "Acércate a la marca de F8 antes de empezar",
   "ui.building.tutorialSiteBounds": "El edificio queda fuera de los límites de esta dimensión",
-  "ui.building.tutorialSitePreview": "Los bloques de la demostración desaparecen al salir"
+  "ui.building.tutorialSitePreview": "Los bloques de la demostración desaparecen al salir",
+  "ui.building.workshop.role.subjectStructure": "Forma general, proporciones, coherencia y función del tema",
+  "ui.building.workshop.role.subjectDetail": "Detalles del tema, materiales, composición y fidelidad a referencias",
+  "ui.building.workshop.role.subjectRegion": "Refinar formas, materiales y detalles de la región según el diseño",
+  "ui.building.workshop.report.baseValidated": "Geometría base validada."
 }

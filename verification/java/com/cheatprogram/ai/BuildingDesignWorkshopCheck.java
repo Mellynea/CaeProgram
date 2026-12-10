@@ -26,7 +26,7 @@ public final class BuildingDesignWorkshopCheck {
         public String ask(String system,String prompt,List<AiImage> images,java.util.function.BooleanSupplier permitted,java.util.function.Consumer<Usage> usage)throws Exception {
             require(!system.toLowerCase().contains("chain of thought"),"reasoning transcript requested");
             if(!missingUsage)usage.accept(new Usage(10,20,30,true));
-            if(prompt.contains("COMPLETE base building plan")){
+            if(prompt.contains("COMPLETE base creation plan")){
                 if(architectures.incrementAndGet()==1&&repairArchitect)return "not JSON";
                 return base(tiny?1:12,tiny?1:8,tiny?1:10).toString();
             }
@@ -150,7 +150,7 @@ public final class BuildingDesignWorkshopCheck {
         List<Snapshot> events=Collections.synchronizedList(new ArrayList<>());
         Request model=(system,prompt,images,permitted,usage)->{
             usage.accept(new Usage(1,1,2,true));
-            if(prompt.contains("COMPLETE base building plan"))return base(12,8,10).toString();
+            if(prompt.contains("COMPLETE base creation plan"))return base(12,8,10).toString();
             if(detail.incrementAndGet()==1){
                 require(secondStarted.await(2,TimeUnit.SECONDS),"second request never overlapped");
                 current.set(false);return "{}";

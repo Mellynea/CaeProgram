@@ -1,9 +1,12 @@
 {
+  "mode.lyrics_random": "Zufälliger Sichtbereich (8 Blöcke)",
   "ui.appcast.stageScreen": "Hauptleinwand der Bühne",
   "setting.appcast.ambientLight": "Umgebungslicht der Projektion",
   "setting.appcast.ambientStrength": "Lichtstärke",
   "setting.appcast.ambientRange": "Lichtreichweite",
   "ui.appcast.ambientHint": "Farben und Helligkeit der Projektion beleuchten Wände, Böden und Blöcke in der Nähe.",
+  "setting.appcast.ghost": "45°-Projektion auf transparente Folie",
+  "setting.appcast.ghostSuppressBlack": "Schwarzen Hintergrund ausblenden",
   "ui.building.ai.handoff": "Prompt zum Fortsetzen kopieren",
   "ui.building.ai.handoffCopied": "Setze die Arbeit in Codex, Claude Code oder OpenCode mit MCP fort.",
   "setting.autoparkour.pathBold": "Breites Band",
@@ -2342,5 +2345,9 @@
   "ui.building.tutorialSiteMark": "Kehre zur Welt zurück und markiere den Ursprung mit F8",
   "ui.building.tutorialSiteNearby": "Gehe vor dem Start näher an die F8-Markierung",
   "ui.building.tutorialSiteBounds": "Das Bauwerk überschreitet die Grenzen dieser Dimension",
-  "ui.building.tutorialSitePreview": "Die Demoblöcke verschwinden beim Verlassen"
+  "ui.building.tutorialSitePreview": "Die Demoblöcke verschwinden beim Verlassen",
+  "ui.building.workshop.role.subjectStructure": "Gesamtform, Proportionen, Stimmigkeit und Funktion des Motivs",
+  "ui.building.workshop.role.subjectDetail": "Motivdetails, Materialien, Komposition und Referenztreue",
+  "ui.building.workshop.role.subjectRegion": "Formen, Materialien und Details der Region nach dem Entwurf verfeinern",
+  "ui.building.workshop.report.baseValidated": "Grundgeometrie geprüft."
 }

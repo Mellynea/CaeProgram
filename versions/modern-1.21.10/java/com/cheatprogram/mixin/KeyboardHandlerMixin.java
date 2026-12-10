@@ -17,6 +17,7 @@ public abstract class KeyboardHandlerMixin {
 		Minecraft mc = Minecraft.getInstance();
 		if (window == mc.getWindow().handle() && com.cheatprogram.gui.BuildingWorldPreview.key(key, action)) { ci.cancel(); return; }
 		if(window==mc.getWindow().handle()&&com.cheatprogram.gui.ClickGuiScreen.captureBindingInput(key,action)){ci.cancel();return;}
+		if(window==mc.getWindow().handle()&&com.cheatprogram.module.visual.AppCast.projectorSelectionKey(key,action)){ci.cancel();return;}
 		if(window==mc.getWindow().handle()&&com.cheatprogram.parkour.ParkourWaypointEditor.key(key,action)){ci.cancel();return;}
 		if (window == mc.getWindow().handle() && com.cheatprogram.gui.PanelShortcut.handle(key, action)) { ci.cancel(); return; }
 		if(window==mc.getWindow().handle()&&com.cheatprogram.render.WorldMusicController.key(key,action)){ci.cancel();return;}

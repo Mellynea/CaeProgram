@@ -12,7 +12,7 @@ import java.util.Objects;
 public final class AiDesignPrompts {
     private static final JsonObject LANGUAGES=load();
     private static final String BUILDING_SAMPLE="""
-            {"name":"","size":[3,4,5],"palette":[{"Name":"minecraft:air"},{"Name":"minecraft:stone_bricks","Properties":{}}],"fills":[{"from":[0,0,0],"to":[2,0,4],"block":1}]}""";
+            {"name":"","size":[3,4,5],"palette":[{"Name":"minecraft:air"},{"Name":"minecraft:stone","Properties":{}}],"fills":[{"from":[1,1,1],"to":[1,1,1],"block":1}]}""";
     private static final String PARTICLE_SAMPLE="""
             {"rounds":[{"name":"","duration":200,"hold":false,"emitters":[{"particle":"minecraft:end_rod","x":0,"y":1,"z":0,"every":3,"count":1,"path":{"kind":"circle","radius":1,"duration":100,"plane":"xz"}}]}]}""";
     private static final String EMITTER_FIELDS="""

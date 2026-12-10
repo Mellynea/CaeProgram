@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "loader": "neoforge",
-  "projectVersion": "1.3fix",
+  "projectVersion": "1.4",
   "source": "https://maven.neoforged.net/releases/net/neoforged/neoforge/maven-metadata.xml",
   "targets": [
     {

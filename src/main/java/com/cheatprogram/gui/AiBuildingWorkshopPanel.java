@@ -372,6 +372,8 @@ final class AiBuildingWorkshopPanel {
             case "Planning"->"planning";case "Detail design"->"detail";case "Validation"->"validation";
             case "Chief design coordination"->"coordination";
             case "Independent inspection"->"inspection";
+            case "Overall form, proportions, coherence and any function required by the subject"->"subjectStructure";
+            case "Subject-specific details, materials, composition and reference fidelity"->"subjectDetail";
             case "Structure, entrances, stairs and circulation"->"structure";
             case "Materials, furnishings, lighting, landscape and architectural detail"->"detailReview";
             case "Independent final requirements and consistency audit"->"finalReview";
@@ -381,7 +383,7 @@ final class AiBuildingWorkshopPanel {
         int colon=role.indexOf(':');
         if(role.startsWith("Region ")&&colon>0){
             String suffix=role.substring(colon+1).strip();
-            String key=suffix.startsWith("roofline")?"upper":suffix.startsWith("foundations")?"lower":"middle";
+            String key=suffix.startsWith("subject-appropriate")?"subjectRegion":suffix.startsWith("roofline")?"upper":suffix.startsWith("foundations")?"lower":"middle";
             return Lang.t("ui.building.workshop.region")+" "+role.substring(7,colon)+" · "+Lang.t("ui.building.workshop.role."+key);
         }
         return role;
@@ -390,7 +392,7 @@ final class AiBuildingWorkshopPanel {
         if(text==null)return "";
         if(text.startsWith("ui.building.ai.")||text.startsWith("ui.ai.images."))return Lang.t(text);
         String key=switch(text){
-            case "Creating the shared architectural plan."->"planning";
+            case "Creating the shared architectural plan.","Creating the shared design plan."->"planning";
             case "Independent detail agents are developing assigned regions."->"details";
             case "Merging non-overlapping detail regions and validating block data."->"merging";
             case "Checking the complete result before preview."->"validation";
@@ -413,6 +415,7 @@ final class AiBuildingWorkshopPanel {
                 .replace(" repair operations · "," "+Lang.t("ui.building.workshop.repairOperations")+" · ")
                 .replace(" validated fill operations."," "+Lang.t("ui.building.workshop.validatedOperations"))
                 .replace("Base geometry and circulation validated.",Lang.t("ui.building.workshop.report.baseValidated"))
+                .replace("Base geometry validated.",Lang.t("ui.building.workshop.report.baseValidated"))
                 .replace("Assigned region inspected.",Lang.t("ui.building.workshop.report.inspected"))
                 .replace("Assigned geometry processed.",Lang.t("ui.building.workshop.report.processed"))
                 .replace("Complete design reviewed.",Lang.t("ui.building.workshop.report.reviewed"));

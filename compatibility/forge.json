@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "loader": "forge",
-  "projectVersion": "1.3fix",
+  "projectVersion": "1.4",
   "targets": [
     {
       "minecraft": "1.20.1",
