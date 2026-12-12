@@ -1,45 +1,22 @@
 # CaeDuex
 
-最新版本：[v1.4](https://github.com/Mellynea/CaeProgram/releases/tag/v1.4)（詳見 [v1.4 發布說明](releases/caeduex-v1.4.md)）。
-
 <p align="center"><a href="../README.md">English</a> | <a href="README.zh-CN.md">中文简体</a> | <strong>中文繁體</strong> | <a href="README.ja.md">日本語</a> | <a href="README.ko.md">한국어</a> | <a href="README.es.md">Español</a> | <a href="README.fr.md">Français</a> | <a href="README.de.md">Deutsch</a></p>
 
-## v1.4 更新亮點
+支援 **Fabric、Forge 與 NeoForge** 的 Minecraft 客戶端，整合世界內 2D/3D 投影、空間音訊、粒子特效、懸浮歌詞與 AI 創作工具。
 
-新增 3D 背投膜投影與隨畫面亮區和色彩同步移動的加色體積投影光束；懸浮歌詞新增「隨機區域（8 格內）」選項，確保歌詞始終在玩家視野內且無遮擋；AI 建築支援依任意題材自主設計；完整納入 `v1.3fix` 的原生記憶體與資源清理修復。
+最新版本：**[v1.4](https://github.com/Mellynea/CaeProgram/releases/tag/v1.4)**（[發布說明](releases/caeduex-v1.4.md) · [更新日誌](../CHANGELOG.md)）
 
-## 創作功能
+## 核心功能
 
-建築預覽新增真實 3D 方塊材料統計、最大長寬高、逐層剖析與第一人稱飛行參觀。AI 建築可使用自己的 API Key，根據文字及參考圖產生完整建築並持續修改。AI 粒子設計可產生原生粒子與運動路徑，提供預覽及獨立 CPS1 配置碼。所有 AI 工作區均支援傳送圖片，圖片只傳送至選定的接口，憑據及圖片不會進入分享配置。AI 控制也可用於伺服器，並遵循目前玩家的權限。
-
-## AI 控制與 AI 玩家
-
-AI 控制頁可連接相容的模型介面，在單人世界執行有界操作；AI 玩家頁可分別管理角色、個性、模型連線與支援的語音設定。連線使用自己的服務商憑據，能力依服務與帳號權限而定。
-
-## 主要功能
-
-**世界內投影**：將應用程式視窗或桌面放進 Minecraft。支援多個螢幕與位置、大小、旋轉、亮度及跟隨方式設定，提供原生解析度、幀率選項及可設定的滑鼠、鍵盤互動。擷取與應用程式互動使用 Windows 原生助手，相容性依應用程式與擷取方式而異。
-
-**空間音訊**：為投影或所選背景應用程式設定世界內音源，依材質與空間近似計算吸收、反射、散射、遮蔽與房間響應。可調整範圍、混響、音量及取樣預算，透過快取更新平衡細節與效能，也可顯示聲線。音訊隔離需要設定虛擬音訊裝置，介面提供設定和狀態檢查。
-
-**粒子特效**：使用真實粒子預覽安排發射點，調整位置、大小與旋轉，並套用直線、圓形、螺旋、八字、波浪或自訂路徑。
-
-**建築匯入**：選取、儲存並預覽建築，匯入其他位置或世界。支援位置與空氣替換設定；伺服器放置需要相應權限。
-
-**配置碼分享**：粒子效果與建築各有獨立配置碼，可保留位置、大小、旋轉與動畫等設定。匯入前驗證內容及校驗值，設定檔可儲存不同組合。
-
-**更多工具**：音樂與懸浮歌詞、液態玻璃面板、快捷鍵與 HUD 設定、訓練機器人、聊天工具、按鍵顯示、縮放、時間調整、聲音方向提示與死亡點回收路線。音樂平台功能及音質依服務和帳號權限而定。
+- **2D / 3D 投影**：平面、曲面與 45° 背投膜 3D 投影，支援隨畫面亮區與色彩移動的體積投影光束、鍵鼠互動、環境光與[共享投影](shared-projections.md)。
+- **空間音訊**：依材質與空間模擬吸收、反射、遮蔽與混響。
+- **音樂與懸浮歌詞**：3D 專輯展示與世界內歌詞，支援**隨機區域（8 格內可見）**與多人共享。
+- **建築與 AI 設計**：3D 材料統計、逐層剖析、第一人稱參觀，以及使用自有 API Key 依任意題材設計的 AI 建築。
+- **粒子與配置碼**：原生粒子路徑編輯、AI 粒子設計與配置碼分享。
+- **更多工具**：AutoParkour、AI 控制與 AI 玩家、液態玻璃面板與日常工具。
 
 ## 開始使用
 
-安裝匹配 Minecraft 版本的 Fabric、Forge 或 NeoForge，從 [Releases](https://github.com/Mellynea/CaeProgram/releases) 下載對應 `caeduex-v1.4-<loader>-mc<version>.jar` 放進 `mods`。同時只安裝一個匹配版本。以 **Right Shift** 開啟面板，可在設定中改鍵。
+從 [Releases](https://github.com/Mellynea/CaeProgram/releases) 下載匹配版本與載入器的單一 `caeduex-v1.4-<loader>-mc<version>.jar` 放入 `mods/`，按 **Right Shift** 開啟面板（設定位於 `config/cheatprogram-open/`）。1.20.1–1.21.11 需 Java 21+，26.1–26.3 需 Java 25+。建置方式見[英文說明](../README.md#build-from-source)。
 
-1.20.1、1.20.4、1.21.1、1.21.4、1.21.10、1.21.11 使用 Java 21 或更新版本；26.1、26.1.1、26.1.2、26.2、26.3 使用 Java 25 或更新版本。首次啟動跟隨系統語言，未支援時使用英文。設定儲存在 `config/cheatprogram-open/`。
-
-## 持續更新
-
-專案將持續改善相容性、效能、互動與創作工具。上述版本通過建置檢查，1.21.4 的介面及建築與粒子預覽也完成遊戲內檢查；其他版本仍需要實際測試回饋。
-
-建置方式見[英文說明](../README.md#build-from-source)。目前更新後的 **v1.2** 為原始碼可見的非商用版本，採用 [PolyForm Noncommercial 1.0.0](../LICENSE)；僅允許授權條款所定用途，不授予商用權限。原 v1.1 及先前已依 MIT 發布的內容保留原有權利。詳見[授權與必須保留的專案通知](../LICENSING.md)及[第三方授權](../THIRD_PARTY_NOTICES.md)。
-
-如果你對這個專案感興趣，歡迎點個 **Star**。這能讓我知道這些工作對你有幫助，也方便追蹤進展。謝謝你願意看看、試用或分享想法。
+採用 [PolyForm Noncommercial 1.0.0](../LICENSE)（非商用），歷史 MIT 部分保留原條款。詳見 [LICENSING.md](../LICENSING.md) 與 [THIRD_PARTY_NOTICES.md](../THIRD_PARTY_NOTICES.md)。

@@ -1,41 +1,21 @@
 # CaeDuex
 
-Dernière version : [v1.4](https://github.com/Mellynea/CaeProgram/releases/tag/v1.4) ([notes de version](releases/caeduex-v1.4.md)).
-
 <p align="center"><a href="../README.md">English</a> | <a href="README.zh-CN.md">中文简体</a> | <a href="README.zh-TW.md">中文繁體</a> | <a href="README.ja.md">日本語</a> | <a href="README.ko.md">한국어</a> | <a href="README.es.md">Español</a> | <strong>Français</strong> | <a href="README.de.md">Deutsch</a></p>
 
-## Nouveautés de la v1.4
+Client Minecraft personnalisable pour **Fabric, Forge et NeoForge** avec projection 2D/3D, audio spatial, particules, paroles flottantes et outils créatifs IA.
 
-Ajoute la projection 3D par film de rétroprojection avec faisceaux volumétriques additifs qui suivent en direct les zones lumineuses et les couleurs de l’écran. Les paroles flottantes proposent désormais **Zone visible aléatoire (8 blocs)** pour rester dans le champ de vision et sans obstruction. L’architecte IA s’adapte librement à tout sujet, et tous les correctifs mémoire native de la `v1.3fix` sont inclus.
-
-## Fonctions créatives
-
-L’aperçu des bâtiments affiche de vrais blocs 3D avec noms et quantités, les dimensions maximales, une analyse par étage et une visite en vol à la première personne. L’architecte IA utilise votre propre clé API pour créer et modifier des bâtiments à partir de texte et d’images. Le concepteur de particules produit des compositions natives et des trajectoires, avec aperçu et code CPS1 indépendant. Tous les espaces IA acceptent des images, envoyées uniquement au point de connexion choisi. Les identifiants et images sont exclus des configurations partagées. AI Control fonctionne aussi sur les serveurs dans les limites des permissions du joueur actuel.
-
-## Contrôle IA et joueurs IA
-
-Connectez un modèle compatible pour diriger des actions limitées dans votre monde solo depuis AI Control. AI Players permet de gérer personnages, personnalités, connexions de modèles et options vocales prises en charge. Utilisez vos propres identifiants du fournisseur ; les fonctions dépendent du service et de votre compte.
+Dernière version : **[v1.4](https://github.com/Mellynea/CaeProgram/releases/tag/v1.4)** ([Notes](releases/caeduex-v1.4.md) · [Journal](../CHANGELOG.md))
 
 ## Fonctionnalités
 
-**Projection dans le monde :** placez des fenêtres ou votre bureau dans Minecraft. Gérez plusieurs écrans et réglez position, taille, rotation, luminosité et suivi. La capture offre des options de résolution et de fréquence natives, avec commandes configurables. Elle utilise des assistants Windows ; la compatibilité dépend de l’application et de la méthode.
+- **Projection 2D et 3D** : Écrans plats, courbés ou rétroprojection 3D à 45° avec faisceaux lumineux suivant les zones brillantes et les couleurs, interaction clavier/souris et [partage](shared-projections.md).
+- **Audio spatial** : Sources sonores en jeu avec réflexion, obstruction et réverbération selon les matériaux.
+- **Musique et paroles flottantes** : Albums 3D et paroles en jeu, dont **Zone visible aléatoire (8 blocs)**.
+- **Constructions et architecte IA** : Matériaux 3D, vue par étage, visite en première personne et conception IA libre avec votre propre clé API.
+- **Particules, codes et outils** : Éditeur de particules, codes partageables, AutoParkour, AI Control et AI Players.
 
-**Audio spatial :** une application projetée ou sélectionnée devient une source dans le monde. Le modèle approxime absorption, réflexion, diffusion, obstruction et réponse de la pièce selon matériaux et espace. Réglez portée, réverbération, volume, cache et budget de calcul ; visualisez les rayons sonores. L’isolation du son d’origine nécessite un périphérique audio virtuel configuré, avec commandes de configuration et d’état dans l’interface.
+## Démarrage rapide
 
-**Particules et constructions :** prévisualisez de vraies particules et créez lignes, cercles, hélices, huit, vagues ou trajectoires personnalisées. Sélectionnez, enregistrez et prévisualisez des constructions pour les importer ailleurs ou dans un autre monde. Le placement sur serveur nécessite les permissions adaptées.
+Téléchargez le `caeduex-v1.4-<loader>-mc<version>.jar` correspondant depuis [Releases](https://github.com/Mellynea/CaeProgram/releases) dans `mods/` et appuyez sur **Right Shift** (`config/cheatprogram-open/`). Java 21+ pour 1.20.1–1.21.11 ; Java 25+ pour 26.1–26.3. [Compilation](../README.md#build-from-source).
 
-**Codes de configuration :** partagez des effets de particules et des constructions avec leurs réglages. Position, échelle, rotation et animation sont conservées. Le contenu et la somme de contrôle sont vérifiés avant l’importation. Les profils conservent plusieurs ensembles de réglages.
-
-Profitez aussi de la musique et des paroles flottantes, du panneau en verre liquide, de touches et HUD personnalisables, de robots d’entraînement, d’outils de discussion, de l’affichage des touches, du zoom, du réglage de l’heure, des directions sonores et des itinéraires après la mort. Les fonctions musicales et la qualité dépendent du service et du compte.
-
-## Installation et développement
-
-Installez Fabric, Forge ou NeoForge et téléchargez le `caeduex-v1.4-<loader>-mc<version>.jar` correspondant depuis [Releases](https://github.com/Mellynea/CaeProgram/releases). Placez-le dans `mods` et n’installez qu’une version du mod. **Right Shift** ouvre le panneau et peut être réassignée.
-
-1.20.1, 1.20.4, 1.21.1, 1.21.4, 1.21.10 et 1.21.11 nécessitent Java 21 ou plus récent ; 26.1, 26.1.1, 26.1.2, 26.2 et 26.3 nécessitent Java 25 ou plus récent. Le premier lancement suit la langue du système, avec l’anglais comme solution de repli. Réglages : `config/cheatprogram-open/`.
-
-Le projet continue d’améliorer compatibilité, performances, interaction et création. Les versions indiquées compilent ; l’interface et les aperçus des constructions et des particules de la version 1.21.4 ont aussi été vérifiés en jeu. Les retours sur les autres versions sont les bienvenus.
-
-[Compilation](../README.md#build-from-source). La révision actualisée **v1.2** propose un code source consultable pour des usages non commerciaux sous [PolyForm Noncommercial 1.0.0](../LICENSE). Les utilisations, modifications et redistributions sont autorisées dans les limites de cette licence ; elle ne confère pas de droit d’usage commercial. Les éléments déjà publiés sous MIT, dont la v1.1 initiale, conservent leurs droits antérieurs. Voir [la portée et la mention obligatoire](../LICENSING.md) et [les mentions tierces](../THIRD_PARTY_NOTICES.md).
-
-Si le projet vous intéresse, pensez à laisser une **Star**. Cela me permet de savoir que ce travail est utile et vous aide à suivre son évolution. Merci de l’essayer, d’y jeter un œil ou de partager une idée.
+Code source visible à usage non commercial sous [PolyForm Noncommercial 1.0.0](../LICENSE) (les parties historiques MIT conservent leurs droits). Voir [LICENSING.md](../LICENSING.md) et [THIRD_PARTY_NOTICES.md](../THIRD_PARTY_NOTICES.md).
