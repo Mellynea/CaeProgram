@@ -4,7 +4,7 @@
 
 A customizable Minecraft client for **Fabric, Forge, and NeoForge** featuring in-world 2D/3D projection, spatial audio, particle scenes, floating lyrics, and AI creative tools.
 
-Latest release: **[v1.4](https://github.com/Mellynea/CaeProgram/releases/tag/v1.4)** ([Release Notes](docs/releases/caeduex-v1.4.md) · [Changelog](CHANGELOG.md))
+Latest release: **[v1.4.0fix2](https://github.com/Mellynea/CaeProgram/releases/tag/v1.4.0fix2)** ([Release Notes](docs/releases/caeduex-v1.4.0fix2.md) · [Changelog](CHANGELOG.md))
 
 ## Features
 
@@ -17,7 +17,7 @@ Latest release: **[v1.4](https://github.com/Mellynea/CaeProgram/releases/tag/v1.
 
 ## Quick Start
 
-1. Download the single `caeduex-v1.4-<loader>-mc<version>.jar` matching your Minecraft version and loader from [Releases](https://github.com/Mellynea/CaeProgram/releases) and place it in `mods/`.
+1. Download the single `caeduex-v1.4.0fix2-<loader>-mc<version>.jar` matching your Minecraft version and loader from [Releases](https://github.com/Mellynea/CaeProgram/releases) and place it in `mods/`.
 2. Launch Minecraft and press **Right Shift** to open the panel (rebindable). Settings live in `config/cheatprogram-open/`.
 
 | Loader | Java 21+ | Java 25+ |

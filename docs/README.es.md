@@ -4,7 +4,7 @@
 
 Cliente personalizable de Minecraft para **Fabric, Forge y NeoForge** con proyección 2D/3D, audio espacial, partículas, letras flotantes y herramientas creativas con IA.
 
-Última versión: **[v1.4](https://github.com/Mellynea/CaeProgram/releases/tag/v1.4)** ([Notas](releases/caeduex-v1.4.md) · [Cambios](../CHANGELOG.md))
+Última versión: **[v1.4.0fix2](https://github.com/Mellynea/CaeProgram/releases/tag/v1.4.0fix2)** ([Notas](releases/caeduex-v1.4.0fix2.md) · [Cambios](../CHANGELOG.md))
 
 ## Funciones
 
@@ -16,6 +16,6 @@ Cliente personalizable de Minecraft para **Fabric, Forge y NeoForge** con proyec
 
 ## Inicio rápido
 
-Descarga el `caeduex-v1.4-<loader>-mc<version>.jar` exacto desde [Releases](https://github.com/Mellynea/CaeProgram/releases) en `mods/` y pulsa **Right Shift** para abrir el panel (`config/cheatprogram-open/`). Java 21+ para 1.20.1–1.21.11; Java 25+ para 26.1–26.3. [Compilación](../README.md#build-from-source).
+Descarga el `caeduex-v1.4.0fix2-<loader>-mc<version>.jar` exacto desde [Releases](https://github.com/Mellynea/CaeProgram/releases) en `mods/` y pulsa **Right Shift** para abrir el panel (`config/cheatprogram-open/`). Java 21+ para 1.20.1–1.21.11; Java 25+ para 26.1–26.3. [Compilación](../README.md#build-from-source).
 
 Código visible para uso no comercial bajo [PolyForm Noncommercial 1.0.0](../LICENSE) (las partes históricas MIT conservan sus términos). Ver [LICENSING.md](../LICENSING.md) y [THIRD_PARTY_NOTICES.md](../THIRD_PARTY_NOTICES.md).

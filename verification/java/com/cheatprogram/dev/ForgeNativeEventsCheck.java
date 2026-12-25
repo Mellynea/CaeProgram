@@ -157,6 +157,15 @@ public final class ForgeNativeEventsCheck {
         ParkourWaypointEditor.capturing=false;
         release(events);
 
+        PanelShortcut.typing=true;
+        check(!ForgeClientEvents.panelKey(344,1),"Right Shift was consumed while composing");
+        events.key(new InputEvent.Key(344,1));
+        check(!ForgeClientEvents.panelKey(344,2)&&mc.screen==previewPage,"IME repeat closed the editor");
+        release(events);
+        PanelShortcut.typing=false;
+        check(ForgeClientEvents.panelKey(344,1)&&mc.screen==null,"Shortcut failed after leaving the field");
+        release(events);
+
         Object vanilla=new Object();mc.screen=vanilla;
         inputs=ModuleManager.inputs;
         check(!ForgeClientEvents.panelKey(344,1)&&mc.screen==vanilla,"Panel shortcut took ownership of a vanilla screen");

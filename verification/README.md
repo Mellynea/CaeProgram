@@ -1,5 +1,14 @@
 # Development preview check
 
+### 26.3 time and input regressions
+
+Run from the repository root with a JDK supporting Java 25.
+
+- `python verification/mc26.3/sdl_test.py` compiles the production SDL recovery helper with simulated focus, session and editor state. It checks that a lost session restarts and that active composition, unfocused windows and overlays are left alone.
+- Set `MC26_3_CLASSPATH` to the absolute classpath of the local 26.3 client JAR, its libraries and Fabric Loader (tested with 0.20.1). Run `python verification/mc26.3/clock_test.py <fixed-fabric-jar>`. The test initializes Knot and loads the transformed client clock in a temporary directory without opening a game window or a save. Add `--baseline <v1.4-fabric-jar>` to reproduce the old night update failure.
+
+### Other checks
+
 `python tools/check_ime.py` tests native input-method routing on its own hidden Windows window. It verifies composition-key isolation, normal Unicode forwarding, input-context preservation and cleanup without opening Minecraft or typing into another application. Third-party IME candidate UI still needs in-game testing. The implementation follows the native [input context](https://learn.microsoft.com/en-us/windows/win32/intl/input-context), [candidate window](https://learn.microsoft.com/en-us/windows/win32/api/imm/nf-imm-immsetcandidatewindow) and [window subclass](https://learn.microsoft.com/en-us/windows/win32/api/commctrl/nf-commctrl-setwindowsubclass) APIs.
 
 `ParkourCloseStartCheck` adds eight nine-wall regressions with actual float player dimensions and separate unit collision boxes. These cover retreat preparation from the first wall, rolling continuations and sole-final/ordered checkpoints. The previous implementation fails a continuation case; the corrected implementation completes all variants.

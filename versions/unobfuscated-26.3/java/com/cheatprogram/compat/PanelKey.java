@@ -24,6 +24,7 @@ public final class PanelKey {
         boolean duplicate = binding == key && held;
         binding = configured;
         held = action != GLFW.GLFW_RELEASE;
+        if (PanelShortcut.deferToScreen(key)) return false;
         Minecraft mc = Minecraft.getInstance();
         if (action != GLFW.GLFW_PRESS) return action == GLFW.GLFW_REPEAT && PanelShortcut.handle(key, action);
         return duplicate ? mc.gui.screen() instanceof GuiBase || canOpen(mc) : activate(mc, key);
@@ -44,7 +45,7 @@ public final class PanelKey {
         binding = key;
         held = state.down();
         focused = state.focused();
-        if (pressed && !BuildingWorldPreview.key(key, GLFW.GLFW_PRESS)
+        if (pressed && !PanelShortcut.deferToScreen(key) && !BuildingWorldPreview.key(key, GLFW.GLFW_PRESS)
                 && !ClickGuiScreen.captureBindingInput(key, GLFW.GLFW_REPEAT)) activate(mc, key);
     }
 

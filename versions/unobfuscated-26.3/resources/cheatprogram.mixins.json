@@ -25,6 +25,7 @@
     "ChatComponentMixin",
     "ChatScreenMixin",
     "ClientLevelDataMixin",
+    "ClientClockInstanceMixin",
     "ConnectionMixin",
     "CustomCapeSkinMixin",
     "CustomCapeRendererMixin",

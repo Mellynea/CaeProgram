@@ -15,7 +15,8 @@ import java.util.HashSet;
 import java.util.Set;
 
 /** While projection input is active, relative mouse movement goes to the application. */
-public final class AppCastInputScreen extends com.cheatprogram.compat.CompatScreen {
+public final class AppCastInputScreen extends ProxyTextScreen {
+    @Override protected boolean wantsTextInput(){return typing();}
     private final AppCast module;private final AppCastPointerState pointer;private boolean restored,textMode,cursorOwned,controlTap,pointerDirty=true;private int previousCursor,previousRaw;
     private AppCastPointerState.Mapping coordinateMapping;
     private final Set<Integer> held=new HashSet<>(),sentKeys=new HashSet<>(),pointerButtons=new HashSet<>();
@@ -109,10 +110,18 @@ public final class AppCastInputScreen extends com.cheatprogram.compat.CompatScre
         if(com.cheatprogram.capture.AppCastInputPolicy.textKey(module.keyboardOnly(),typing(),key>=GLFW.GLFW_KEY_SPACE&&key<=GLFW.GLFW_KEY_WORLD_2,shortcut))return true;
         if(module.inputKey(key,true,repeat))sentKeys.add(key);return true;
     }
-    @Override public boolean keyReleased(int key,int scan,int mods){held.remove(key);if(key==GLFW.GLFW_KEY_LEFT_CONTROL&&controlTap){controlTap=false;textMode=!textMode;module.releaseInput();sentKeys.clear();pointerButtons.clear();}updateMovement();if(sentKeys.remove(key))module.inputKey(key,false,false);return true;}
+    @Override public boolean keyReleased(int key,int scan,int mods){
+        held.remove(key);
+        if(key==GLFW.GLFW_KEY_LEFT_CONTROL&&controlTap){
+            controlTap=false;textMode=!textMode;module.releaseInput();sentKeys.clear();pointerButtons.clear();
+            inputStateChanged();
+        }
+        updateMovement();if(sentKeys.remove(key))module.inputKey(key,false,false);return true;
+    }
     @Override public boolean charTyped(char character,int mods){if(com.cheatprogram.capture.AppCastInputPolicy.character(module.keyboardOnly(),typing(),character,(appModifiers(mods)&(GLFW.GLFW_MOD_CONTROL|GLFW.GLFW_MOD_ALT))!=0))module.inputChar(character);return true;}
     @Override public void onClose(){module.leaveInteraction();}
     @Override public void removed(){
+        super.removed();
         module.releaseInput();held.clear();sentKeys.clear();pointerButtons.clear();KeyMapping.releaseAll();com.cheatprogram.capture.AppInputFocus.release();if(restored)return;restored=true;cursorOwned=false;long window=minecraft.getWindow().handle();
         pointer.reset();GLFW.glfwSetInputMode(window,GLFW.GLFW_CURSOR,previousCursor);if(GLFW.glfwRawMouseMotionSupported())GLFW.glfwSetInputMode(window,GLFW.GLFW_RAW_MOUSE_MOTION,previousRaw);minecraft.mouseHandler.setIgnoreFirstMove();
     }

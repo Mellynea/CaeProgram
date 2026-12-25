@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.4.0fix2
+
+- Restore daybreak after sleeping in Minecraft 26.3 by keeping the client clock that receives server updates. TimeChanger now overrides only the displayed time.
+- Keep the panel shortcut from interrupting text entry. Restore lost SDL text sessions on 26.3, pass through Windows input language switches on GLFW builds and track native composition in 26.x projection and world panel input.
+- See the [release notes](docs/releases/caeduex-v1.4.0fix2.md) for installation and verification details.
+
 ## v1.4
 
 - Add 3D rear-projection film mode (`ghost`) with Enhanced, Native, and Classic film quality options, black suppression, projector placement, optical-axis occlusion checks, and rear-view mirroring.

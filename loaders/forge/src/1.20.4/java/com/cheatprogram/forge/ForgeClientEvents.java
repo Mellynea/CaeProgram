@@ -58,6 +58,7 @@ public final class ForgeClientEvents {
         if(polledPanelKey!=key)panelKeyDown=false;
         polledPanelKey=key;
         if(action==GLFW.GLFW_RELEASE){panelKeyDown=false;return false;}
+        if(com.cheatprogram.gui.PanelShortcut.deferToScreen(key)){panelKeyDown=true;return false;}
         boolean ownsInput=mc.screen instanceof com.cheatprogram.gui.GuiBase
                 ||mc.screen instanceof com.cheatprogram.gui.AppCastInputScreen
                 ||mc.screen instanceof com.cheatprogram.gui.WorldPanelInputScreen

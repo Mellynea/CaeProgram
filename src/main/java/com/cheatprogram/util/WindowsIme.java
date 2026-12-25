@@ -31,10 +31,11 @@ public final class WindowsIme {
             if(msg==0x10d){composing=active;}
             else if(msg==0x10e)composing=false;
             else if(msg==0x10f&&active){composing=(lp&0x800)==0;}
-            else if(msg==8){composing=false;}
+            else if(msg==8||msg==0x51){composing=false;} // focus lost or input language changed
             else if(msg==0x82){deactivate();NativeApi.CONTROLS.RemoveWindowSubclass(hwnd,CALLBACK,ID);window=null;}
             if(msg==0x100&&active&&composing&&ImeKeyPolicy.compositionKey(msg,wp,true,true,
-                NativeApi.USER.GetKeyState(0x11)<0||NativeApi.USER.GetKeyState(0x12)<0))return 0;
+                NativeApi.USER.GetKeyState(0x11)<0||NativeApi.USER.GetKeyState(0x12)<0
+                    ||NativeApi.USER.GetKeyState(0x5b)<0||NativeApi.USER.GetKeyState(0x5c)<0))return 0;
         }catch(Throwable ignored){/* Never unwind a Java exception through the native window procedure. */}
         // In particular WM_IME_*, WM_CHAR, WM_UNICHAR and language switching
         // retain their normal chain; no duplicated result text or forced layout.

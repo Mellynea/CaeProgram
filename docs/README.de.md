@@ -4,7 +4,7 @@
 
 Anpassbarer Minecraft-Client für **Fabric, Forge und NeoForge** mit 2D/3D-Projektion, räumlichem Klang, Partikeln, schwebenden Liedtexten und KI-Kreativwerkzeugen.
 
-Neueste Version: **[v1.4](https://github.com/Mellynea/CaeProgram/releases/tag/v1.4)** ([Hinweise](releases/caeduex-v1.4.md) · [Changelog](../CHANGELOG.md))
+Neueste Version: **[v1.4.0fix2](https://github.com/Mellynea/CaeProgram/releases/tag/v1.4.0fix2)** ([Hinweise](releases/caeduex-v1.4.0fix2.md) · [Changelog](../CHANGELOG.md))
 
 ## Funktionen
 
@@ -16,6 +16,6 @@ Neueste Version: **[v1.4](https://github.com/Mellynea/CaeProgram/releases/tag/v1
 
 ## Schnellstart
 
-Lade die passende `caeduex-v1.4-<loader>-mc<version>.jar` unter [Releases](https://github.com/Mellynea/CaeProgram/releases) in `mods/` und öffne das Menü mit **Right Shift** (`config/cheatprogram-open/`). Java 21+ für 1.20.1–1.21.11; Java 25+ für 26.1–26.3. [Bauanleitung](../README.md#build-from-source).
+Lade die passende `caeduex-v1.4.0fix2-<loader>-mc<version>.jar` unter [Releases](https://github.com/Mellynea/CaeProgram/releases) in `mods/` und öffne das Menü mit **Right Shift** (`config/cheatprogram-open/`). Java 21+ für 1.20.1–1.21.11; Java 25+ für 26.1–26.3. [Bauanleitung](../README.md#build-from-source).
 
 Quellcode einsehbar für nichtkommerzielle Nutzung unter [PolyForm Noncommercial 1.0.0](../LICENSE) (historische MIT-Teile behalten ihre Rechte). Siehe [LICENSING.md](../LICENSING.md) und [THIRD_PARTY_NOTICES.md](../THIRD_PARTY_NOTICES.md).

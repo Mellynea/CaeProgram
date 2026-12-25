@@ -4,7 +4,7 @@
 
 支援 **Fabric、Forge 與 NeoForge** 的 Minecraft 客戶端，整合世界內 2D/3D 投影、空間音訊、粒子特效、懸浮歌詞與 AI 創作工具。
 
-最新版本：**[v1.4](https://github.com/Mellynea/CaeProgram/releases/tag/v1.4)**（[發布說明](releases/caeduex-v1.4.md) · [更新日誌](../CHANGELOG.md)）
+最新版本：**[v1.4.0fix2](https://github.com/Mellynea/CaeProgram/releases/tag/v1.4.0fix2)**（[發布說明](releases/caeduex-v1.4.0fix2.md) · [更新日誌](../CHANGELOG.md)）
 
 ## 核心功能
 
@@ -17,6 +17,6 @@
 
 ## 開始使用
 
-從 [Releases](https://github.com/Mellynea/CaeProgram/releases) 下載匹配版本與載入器的單一 `caeduex-v1.4-<loader>-mc<version>.jar` 放入 `mods/`，按 **Right Shift** 開啟面板（設定位於 `config/cheatprogram-open/`）。1.20.1–1.21.11 需 Java 21+，26.1–26.3 需 Java 25+。建置方式見[英文說明](../README.md#build-from-source)。
+從 [Releases](https://github.com/Mellynea/CaeProgram/releases) 下載匹配版本與載入器的單一 `caeduex-v1.4.0fix2-<loader>-mc<version>.jar` 放入 `mods/`，按 **Right Shift** 開啟面板（設定位於 `config/cheatprogram-open/`）。1.20.1–1.21.11 需 Java 21+，26.1–26.3 需 Java 25+。建置方式見[英文說明](../README.md#build-from-source)。
 
 採用 [PolyForm Noncommercial 1.0.0](../LICENSE)（非商用），歷史 MIT 部分保留原條款。詳見 [LICENSING.md](../LICENSING.md) 與 [THIRD_PARTY_NOTICES.md](../THIRD_PARTY_NOTICES.md)。

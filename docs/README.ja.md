@@ -4,7 +4,7 @@
 
 **Fabric・Forge・NeoForge** 対応の Minecraft クライアント。2D/3D 画面投影、空間音響、パーティクル、浮かぶ歌詞、AI 制作ツールを備えます。
 
-最新リリース：**[v1.4](https://github.com/Mellynea/CaeProgram/releases/tag/v1.4)**（[リリースノート](releases/caeduex-v1.4.md) · [変更履歴](../CHANGELOG.md)）
+最新リリース：**[v1.4.0fix2](https://github.com/Mellynea/CaeProgram/releases/tag/v1.4.0fix2)**（[リリースノート](releases/caeduex-v1.4.0fix2.md) · [変更履歴](../CHANGELOG.md)）
 
 ## 主な機能
 
@@ -16,6 +16,6 @@
 
 ## 導入
 
-[Releases](https://github.com/Mellynea/CaeProgram/releases) から一致する `caeduex-v1.4-<loader>-mc<version>.jar` を1つだけ `mods/` に入れ、**Right Shift** でパネルを開きます（設定: `config/cheatprogram-open/`）。1.20.1–1.21.11 は Java 21+、26.1–26.3 は Java 25+。[ビルド方法](../README.md#build-from-source)。
+[Releases](https://github.com/Mellynea/CaeProgram/releases) から一致する `caeduex-v1.4.0fix2-<loader>-mc<version>.jar` を1つだけ `mods/` に入れ、**Right Shift** でパネルを開きます（設定: `config/cheatprogram-open/`）。1.20.1–1.21.11 は Java 21+、26.1–26.3 は Java 25+。[ビルド方法](../README.md#build-from-source)。
 
 非商用ソース公開：[PolyForm Noncommercial 1.0.0](../LICENSE)（既存 MIT 部分は原条件維持）。詳細は [LICENSING.md](../LICENSING.md) と [THIRD_PARTY_NOTICES.md](../THIRD_PARTY_NOTICES.md)。

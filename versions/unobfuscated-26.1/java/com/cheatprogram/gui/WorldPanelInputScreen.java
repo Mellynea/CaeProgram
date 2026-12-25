@@ -12,7 +12,11 @@ import com.cheatprogram.util.Keys;
 import net.minecraft.client.KeyMapping;
 
 /** Input only: the page itself is painted onto its fixed world surface. */
-public final class WorldPanelInputScreen extends com.cheatprogram.compat.CompatScreen {
+public final class WorldPanelInputScreen extends ProxyTextScreen {
+    @Override protected boolean wantsTextInput(){
+        ClickGuiScreen page=WorldControlPanel.page();
+        return page!=null && page.isTyping();
+    }
     public WorldPanelInputScreen(){super(Component.literal("3D Control Panel"));}
     @Override protected void init(){WorldControlPanel.beginCursor();}
     @Override public boolean isPauseScreen(){return false;}
@@ -48,5 +52,5 @@ public final class WorldPanelInputScreen extends com.cheatprogram.compat.CompatS
     @Override public boolean keyReleased(int key,int scan,int modifiers){refreshMovement();ClickGuiScreen gui=WorldControlPanel.page();return gui!=null&&gui.keyReleased(key,scan,modifiers);}
     @Override public boolean charTyped(char c,int modifiers){ClickGuiScreen gui=WorldControlPanel.page();return gui!=null&&gui.isTyping()&&gui.charTyped(c,modifiers);}
     @Override public void onClose(){WorldControlPanel.leave();}
-    @Override public void removed(){WorldControlPanel.endCursor();WorldControlPanel.releaseInput();}
+    @Override public void removed(){super.removed();WorldControlPanel.endCursor();WorldControlPanel.releaseInput();}
 }

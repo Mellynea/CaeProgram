@@ -25,6 +25,7 @@ public abstract class KeyboardHandlerMixin {
 		if (com.cheatprogram.compat.PanelKey.event(key, action)) { ci.cancel(); return; }
 		if(window==mc.getWindow().handle()&&com.cheatprogram.render.WorldMusicController.key(key,action)){ci.cancel();return;}
 		if(window==mc.getWindow().handle()&&action==org.lwjgl.glfw.GLFW.GLFW_PRESS&&mc.options.keyFullscreen.matches(event))com.cheatprogram.capture.AppCastWindowCompatibility.release();
+		if (action != org.lwjgl.glfw.GLFW.GLFW_RELEASE && com.cheatprogram.gui.PanelShortcut.deferToScreen(key)) return;
 		if(window==mc.getWindow().handle()&&com.cheatprogram.render.WorldControlPanel.key(key,action)){ci.cancel();return;}
 		if(window==mc.getWindow().handle()&&com.cheatprogram.module.visual.AppCast.key(key,action)){ci.cancel();return;}
 		if (window == mc.getWindow().handle() && mc.gui.screen() == null && mc.gui.overlay() == null && mc.player != null) {

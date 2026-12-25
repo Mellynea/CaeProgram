@@ -19,6 +19,9 @@ verification/*.png
 .env
 .env.*
 !/verification/README.md
+!/verification/mc26.3/
+!/verification/mc26.3/*.java
+!/verification/mc26.3/*.py
 backups/
 
 !/verification/legacy/

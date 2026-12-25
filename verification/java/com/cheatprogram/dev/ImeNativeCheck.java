@@ -49,6 +49,14 @@ public final class ImeNativeCheck {
             require(!events.contains(0x100),"Composing 1 cannot select an inventory slot");
             require(events.contains(0x10d)&&characters.equals(List.of(0x4e2dL,0x1f642L)),"Commit and third-party Unicode forwarded once");
             user.SendMessageW(hwnd,0x10e,0,0);user.SendMessageW(hwnd,0x100,65,0);require(events.contains(0x100),"Raw keys restored when composition ends");
+            events.clear();
+            user.SendMessageW(hwnd,0x10d,0,0);
+            user.SendMessageW(hwnd,0x100,0x10,0);
+            require(events.contains(0x100),"Shift must reach the IME while composing");
+            events.clear();
+            user.SendMessageW(hwnd,0x51,0,0);
+            user.SendMessageW(hwnd,0x100,65,0);
+            require(events.contains(0x100),"A language change must release stale composition keys");
             WindowsIme.update(Pointer.nativeValue(hwnd),false);WindowsIme.shutdown();
             System.out.println("IME_NATIVE_PASS composition isolation, Unicode delivery, existing context, focus lifecycle, hidden own-window subclass chain");
         }finally{WindowsIme.shutdown();control.RemoveWindowSubclass(hwnd,observer,7);user.DestroyWindow(hwnd);}

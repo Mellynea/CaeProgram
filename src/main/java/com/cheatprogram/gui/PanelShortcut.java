@@ -14,8 +14,19 @@ public final class PanelShortcut {
 
     private PanelShortcut() { }
 
+    /** The panel key defaults to Right Shift, which is also an IME mode switch. */
+    public static boolean deferToScreen(int key) {
+        var screen = ParkourClient.screen();
+        if (screen instanceof WorldPanelInputScreen) {
+            var page = com.cheatprogram.render.WorldControlPanel.page();
+            return page != null && page.isTyping();
+        }
+        if (key != ClientSettings.INSTANCE.guiKey || screen == null || screen instanceof AppCastInputScreen) return false;
+        return !(screen instanceof GuiBase page) || page.isTyping();
+    }
+
     public static boolean handle(int key, int action) {
-        if (key < 0 || key != ClientSettings.INSTANCE.guiKey) return false;
+        if (key < 0 || key != ClientSettings.INSTANCE.guiKey || deferToScreen(key)) return false;
         var screen = ParkourClient.screen();
         if (action == GLFW.GLFW_REPEAT) return screen instanceof GuiBase || suspended != null && screen == null;
         if (action != GLFW.GLFW_PRESS) return false;
