@@ -1,6 +1,6 @@
 # CaeDuex
 
-<p align="center"><a href="../README.md">English</a> | <strong>中文简体</strong> | <a href="README.zh-TW.md">中文繁體</a> | <a href="README.ja.md">日本語</a> | <a href="README.ko.md">한국어</a> | <a href="README.es.md">Español</a> | <a href="README.fr.md">Français</a> | <a href="README.de.md">Deutsch</a></p>
+<p align="center"><a href="README.en.md">English</a> | <strong>中文简体</strong> | <a href="README.zh-TW.md">中文繁體</a> | <a href="README.ja.md">日本語</a> | <a href="README.ko.md">한국어</a> | <a href="README.es.md">Español</a> | <a href="README.fr.md">Français</a> | <a href="README.de.md">Deutsch</a></p>
 
 支持 **Fabric、Forge 与 NeoForge** 的 Minecraft 客户端，提供世界内 2D/3D 投屏、空间音频、粒子特效、悬浮歌词与 AI 创作工具。
 
@@ -19,7 +19,7 @@
 
 1. 从 [Releases](https://github.com/Mellynea/CaeProgram/releases) 下载与 Minecraft 版本及加载器完全匹配的单个 `caeduex-v1.4.0fix2-<loader>-mc<version>.jar` 放入 `mods/`。
 2. 启动游戏后按 **Right Shift** 打开面板（可改键）；设置保存在 `config/cheatprogram-open/`。
-3. 1.20.1–1.21.11 需 Java 21+，26.1–26.3 需 Java 25+。构建说明见[英文文档](../README.md#build-from-source)。
+3. 1.20.1–1.21.11 需 Java 21+，26.1–26.3 需 Java 25+。构建说明见[英文文档](README.en.md#build-from-source)。
 
 ## 许可
 

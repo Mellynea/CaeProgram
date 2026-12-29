@@ -1,6 +1,6 @@
 # CaeDuex
 
-<p align="center"><a href="../README.md">English</a> | <a href="README.zh-CN.md">中文简体</a> | <a href="README.zh-TW.md">中文繁體</a> | <a href="README.ja.md">日本語</a> | <strong>한국어</strong> | <a href="README.es.md">Español</a> | <a href="README.fr.md">Français</a> | <a href="README.de.md">Deutsch</a></p>
+<p align="center"><a href="README.en.md">English</a> | <a href="README.zh-CN.md">中文简体</a> | <a href="README.zh-TW.md">中文繁體</a> | <a href="README.ja.md">日本語</a> | <strong>한국어</strong> | <a href="README.es.md">Español</a> | <a href="README.fr.md">Français</a> | <a href="README.de.md">Deutsch</a></p>
 
 **Fabric, Forge, NeoForge**를 지원하는 Minecraft 클라이언트입니다. 2D/3D 화면 투사, 공간 오디오, 파티클, 떠 있는 가사 및 AI 창작 도구를 제공합니다.
 
@@ -16,6 +16,6 @@
 
 ## 시작하기
 
-[Releases](https://github.com/Mellynea/CaeProgram/releases)에서 버전과 로더가 일치하는 단일 `caeduex-v1.4.0fix2-<loader>-mc<version>.jar`를 `mods/`에 넣고 **Right Shift**로 패널을 엽니다(설정: `config/cheatprogram-open/`). 1.20.1–1.21.11은 Java 21+, 26.1–26.3은 Java 25+. [빌드 안내](../README.md#build-from-source).
+[Releases](https://github.com/Mellynea/CaeProgram/releases)에서 버전과 로더가 일치하는 단일 `caeduex-v1.4.0fix2-<loader>-mc<version>.jar`를 `mods/`에 넣고 **Right Shift**로 패널을 엽니다(설정: `config/cheatprogram-open/`). 1.20.1–1.21.11은 Java 21+, 26.1–26.3은 Java 25+. [빌드 안내](README.en.md#build-from-source).
 
 비상업용 소스 공개: [PolyForm Noncommercial 1.0.0](../LICENSE) (기존 MIT 부분은 원 라이선스 유지). [LICENSING.md](../LICENSING.md) 및 [THIRD_PARTY_NOTICES.md](../THIRD_PARTY_NOTICES.md) 참조.

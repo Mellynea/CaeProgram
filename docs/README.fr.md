@@ -1,6 +1,6 @@
 # CaeDuex
 
-<p align="center"><a href="../README.md">English</a> | <a href="README.zh-CN.md">中文简体</a> | <a href="README.zh-TW.md">中文繁體</a> | <a href="README.ja.md">日本語</a> | <a href="README.ko.md">한국어</a> | <a href="README.es.md">Español</a> | <strong>Français</strong> | <a href="README.de.md">Deutsch</a></p>
+<p align="center"><a href="README.en.md">English</a> | <a href="README.zh-CN.md">中文简体</a> | <a href="README.zh-TW.md">中文繁體</a> | <a href="README.ja.md">日本語</a> | <a href="README.ko.md">한국어</a> | <a href="README.es.md">Español</a> | <strong>Français</strong> | <a href="README.de.md">Deutsch</a></p>
 
 Client Minecraft personnalisable pour **Fabric, Forge et NeoForge** avec projection 2D/3D, audio spatial, particules, paroles flottantes et outils créatifs IA.
 
@@ -16,6 +16,6 @@ Dernière version : **[v1.4.0fix2](https://github.com/Mellynea/CaeProgram/releas
 
 ## Démarrage rapide
 
-Téléchargez le `caeduex-v1.4.0fix2-<loader>-mc<version>.jar` correspondant depuis [Releases](https://github.com/Mellynea/CaeProgram/releases) dans `mods/` et appuyez sur **Right Shift** (`config/cheatprogram-open/`). Java 21+ pour 1.20.1–1.21.11 ; Java 25+ pour 26.1–26.3. [Compilation](../README.md#build-from-source).
+Téléchargez le `caeduex-v1.4.0fix2-<loader>-mc<version>.jar` correspondant depuis [Releases](https://github.com/Mellynea/CaeProgram/releases) dans `mods/` et appuyez sur **Right Shift** (`config/cheatprogram-open/`). Java 21+ pour 1.20.1–1.21.11 ; Java 25+ pour 26.1–26.3. [Compilation](README.en.md#build-from-source).
 
 Code source visible à usage non commercial sous [PolyForm Noncommercial 1.0.0](../LICENSE) (les parties historiques MIT conservent leurs droits). Voir [LICENSING.md](../LICENSING.md) et [THIRD_PARTY_NOTICES.md](../THIRD_PARTY_NOTICES.md).
