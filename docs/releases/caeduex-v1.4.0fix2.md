@@ -4,16 +4,7 @@
 
 [English](#english) · [中文说明](#中文说明)
 
-## English
-
-- **Still dark after sleeping on 26.3** — The client now keeps the clock that receives server time updates. When the server skips the night, the Overworld shows morning. TimeChanger still shows the selected time while enabled and returns to server time as soon as you turn it off. Sleep rules are unchanged. Earlier versions use a different clock read path.
-- **Input method switching** — The panel shortcut (Right Shift by default) yields to vanilla screens and mod text fields. On 26.3, focused editors can recover a lost SDL text session. World panel and projection text input on 26.x now support native composition. Windows GLFW builds also handle input language changes during composition.
-
-### Installation and checks
-
-Replace the old file in `mods` with one JAR matching your game and loader. There are 10 Fabric, 6 Forge and 4 NeoForge builds. Verify your download with `SHA256SUMS.txt`. Fabric may warn about the version format `1.4.0fix2`. This warning did not block loading in our checks.
-
-Tests covered night-to-morning updates, pause, rate changes and TimeChanger toggling on the actual 26.3 Fabric client clock classes. Separate checks covered Windows IME messages, shortcut routing and projection input. We did not launch a full game or test the reporter’s specific IME setup.
+[中文说明](#中文说明) · [English](#english)
 
 ## 中文说明
 
@@ -27,3 +18,14 @@ Tests covered night-to-morning updates, pause, rate changes and TimeChanger togg
 ### 验证范围
 
 在 26.3 Fabric 的实际客户端时钟类上验证了从夜晚跳到清晨、暂停、变速和「时间修改」开关。另检查了 Windows 输入法消息、快捷键和投屏输入。未启动完整游戏，也未在反馈者的输入法环境中实测。
+
+## English
+
+- **Still dark after sleeping on 26.3** — The client now keeps the clock that receives server time updates. When the server skips the night, the Overworld shows morning. TimeChanger still shows the selected time while enabled and returns to server time as soon as you turn it off. Sleep rules are unchanged. Earlier versions use a different clock read path.
+- **Input method switching** — The panel shortcut (Right Shift by default) yields to vanilla screens and mod text fields. On 26.3, focused editors can recover a lost SDL text session. World panel and projection text input on 26.x now support native composition. Windows GLFW builds also handle input language changes during composition.
+
+### Installation and checks
+
+Replace the old file in `mods` with one JAR matching your game and loader. There are 10 Fabric, 6 Forge and 4 NeoForge builds. Verify your download with `SHA256SUMS.txt`. Fabric may warn about the version format `1.4.0fix2`. This warning did not block loading in our checks.
+
+Tests covered night-to-morning updates, pause, rate changes and TimeChanger toggling on the actual 26.3 Fabric client clock classes. Separate checks covered Windows IME messages, shortcut routing and projection input. We did not launch a full game or test the reporter’s specific IME setup.
